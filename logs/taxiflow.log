@@ -1,0 +1,19 @@
+2026-08-03 03:27:24,640 | INFO | TaxiFlow | Pipeline Started
+2026-08-03 03:27:24,640 | WARNING | TaxiFlow | Missing passenger count
+2026-08-03 03:27:24,641 | ERROR | TaxiFlow | Database Connection Failed
+2026-08-03 03:35:00,084 | INFO | TaxiFlow | Pipeline Started
+2026-08-03 03:35:00,085 | WARNING | TaxiFlow | Missing passenger count
+2026-08-03 03:35:00,085 | ERROR | TaxiFlow | Database Connection Failed
+2026-08-03 03:39:35,732 | INFO | TaxiFlow | Pipeline Started
+2026-08-03 03:39:35,732 | WARNING | TaxiFlow | Missing passenger count
+2026-08-03 03:39:35,732 | ERROR | TaxiFlow | Database Connection Failed
+2026-08-03 03:43:33,791 | INFO | TaxiFlow | Pipeline Started
+2026-08-03 03:43:34,575 | INFO | TaxiFlow | Quality report generated successfully.
+2026-08-03 03:43:34,575 | INFO | TaxiFlow | Pipeline Finished Successfully
+2026-08-03 03:48:18,391 | INFO | TaxiFlow | Pipeline Started
+2026-08-03 03:48:42,047 | INFO | TaxiFlow | Pipeline Started
+2026-08-03 03:48:42,757 | INFO | TaxiFlow | Quality report generated successfully.
+2026-08-03 03:48:42,757 | INFO | TaxiFlow | Pipeline Finished Successfully
+2026-08-03 03:51:29,248 | INFO | TaxiFlow | Pipeline Started
+2026-08-03 03:51:29,979 | INFO | TaxiFlow | Execution Time: 0.73 seconds
+2026-08-03 03:51:29,979 | INFO | TaxiFlow | Pipeline Finished Successfully
