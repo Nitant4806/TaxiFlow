@@ -1,0 +1,17 @@
+# Build artifacts & local files we never want inside the image.
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.git/
+.gitignore
+.env
+logs/*
+reports/*
+data/processed/*.parquet
+
+# IDE
+.vscode/
+
+# Docs (kept in repo, not needed in image)
+README.md

@@ -2,6 +2,8 @@ def generate_quality_report(
     original_df,
     clean_df,
     rejected_df,
+    rejection_summary=None,
+    rows_loaded=None,
 ):
     total_records = len(original_df)
     clean_records = len(clean_df)
@@ -19,5 +21,13 @@ def generate_quality_report(
         "rejected_records": rejected_records,
         "success_rate": round(success_rate, 2),
     }
+
+    if rows_loaded is not None:
+        report["rows_loaded"] = rows_loaded
+
+    if rejection_summary:
+        report["rejection_reasons"] = dict(
+            sorted(rejection_summary.items(), key=lambda x: x[1], reverse=True)
+        )
 
     return report

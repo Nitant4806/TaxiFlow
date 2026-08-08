@@ -1,0 +1,70 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: taxiflow-db
+    environment:
+      POSTGRES_DB: ${DB_NAME:-taxiflow}
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-postgres}
+    ports:
+      - "5432:5432"
+    volumes:
+      - taxiflow_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-postgres} -d ${DB_NAME:-taxiflow}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  # One-shot run of the full ingest→validate→clean→load pipeline.
+  # Use:  docker compose run --rm pipeline
+  pipeline:
+    build: .
+    container_name: taxiflow-pipeline
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:-taxiflow}
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD:-postgres}
+      RAW_DATA_PATH: /data/raw/yellow_tripdata_2026-01.parquet
+      ZONE_LOOKUP_PATH: /data/raw/taxi_zone_lookup.csv
+      PROJECT_NAME: TaxiFlow
+      LOG_LEVEL: INFO
+      LOG_FILE: logs/taxiflow.log
+    volumes:
+      - ./data:/data
+      - ./logs:/app/logs
+      - ./reports:/app/reports
+    command: ["python", "main.py"]
+    restart: "no"
+
+  # Run only the analytics layer after the DB is populated.
+  # Use:  docker compose run --rm analytics
+  analytics:
+    build: .
+    container_name: taxiflow-analytics
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:-taxiflow}
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD:-postgres}
+      PROJECT_NAME: TaxiFlow
+      LOG_LEVEL: INFO
+      LOG_FILE: logs/taxiflow.log
+    volumes:
+      - ./reports:/app/reports
+      - ./sql:/app/sql
+    command: ["python", "-m", "src.analytics.runner"]
+    restart: "no"
+
+volumes:
+  taxiflow_pgdata:

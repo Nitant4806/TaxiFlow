@@ -17,3 +17,759 @@
 2026-08-03 03:51:29,248 | INFO | TaxiFlow | Pipeline Started
 2026-08-03 03:51:29,979 | INFO | TaxiFlow | Execution Time: 0.73 seconds
 2026-08-03 03:51:29,979 | INFO | TaxiFlow | Pipeline Finished Successfully
+2026-08-06 15:28:04,365 | INFO | TaxiFlow | Pipeline Started
+2026-08-06 15:28:06,490 | INFO | TaxiFlow | Execution Time: 2.12 seconds
+2026-08-06 15:28:06,491 | INFO | TaxiFlow | Pipeline Finished Successfully
+2026-08-07 08:21:07,851 | INFO | TaxiFlow | Pipeline Started
+2026-08-07 08:21:07,852 | INFO | TaxiFlow | Reading parquet: data/raw/yellow_tripdata_2026-01.parquet
+2026-08-07 08:21:08,760 | INFO | TaxiFlow | Loaded 3,724,889 rows, 20 columns
+2026-08-07 08:21:08,763 | ERROR | TaxiFlow | Missing required columns: ['airport_fee']
+2026-08-07 08:21:08,763 | ERROR | TaxiFlow | Pipeline aborted — missing columns: ['airport_fee']
+2026-08-07 08:22:35,374 | INFO | TaxiFlow | Pipeline Started
+2026-08-07 08:22:35,374 | INFO | TaxiFlow | Reading parquet: data/raw/yellow_tripdata_2026-01.parquet
+2026-08-07 08:22:35,572 | INFO | TaxiFlow | Loaded 3,724,889 rows, 20 columns
+2026-08-07 08:22:35,573 | INFO | TaxiFlow | Schema check passed — all required columns present
+2026-08-07 08:22:35,709 | INFO | TaxiFlow | Starting validation on 3,724,889 rows
+2026-08-07 08:22:35,794 | WARNING | TaxiFlow | Rejected 48,722 rows — invalid_VendorID
+2026-08-07 08:22:37,056 | WARNING | TaxiFlow | Rejected 1,194,905 rows — invalid_RatecodeID
+2026-08-07 08:22:37,450 | WARNING | TaxiFlow | Rejected 39,480 rows — invalid_fare_amount
+2026-08-07 08:22:37,769 | WARNING | TaxiFlow | Rejected 17 rows — invalid_trip_distance
+2026-08-07 08:22:38,069 | WARNING | TaxiFlow | Rejected 542 rows — invalid_total_amount
+2026-08-07 08:22:38,382 | WARNING | TaxiFlow | Rejected 214 rows — pickup_not_before_dropoff
+2026-08-07 08:22:38,666 | WARNING | TaxiFlow | Rejected 22 rows — trip_too_long
+2026-08-07 08:22:38,914 | WARNING | TaxiFlow | Rejected 323 rows — zero_fare_zero_distance
+2026-08-07 08:22:39,209 | INFO | TaxiFlow | Validation complete — 2,440,664 valid, 1,284,225 rejected across 8 reasons
+2026-08-07 08:22:39,218 | INFO | TaxiFlow | Cleaning pipeline started on 2,440,664 rows
+2026-08-07 08:22:39,409 | INFO | TaxiFlow | Type casting complete — 6 columns transformed
+2026-08-07 08:22:39,657 | INFO | TaxiFlow | Null handling complete — 0 total values filled
+2026-08-07 08:22:39,780 | INFO | TaxiFlow | Capped 14 values in 'tip_amount' above 200.0
+2026-08-07 08:22:39,797 | INFO | TaxiFlow | Capped 5 values in 'tolls_amount' above 100.0
+2026-08-07 08:22:39,819 | INFO | TaxiFlow | Outlier capping complete — 19 values adjusted
+2026-08-07 08:22:41,086 | INFO | TaxiFlow | Removed 1 duplicate rows
+2026-08-07 08:22:41,216 | INFO | TaxiFlow | Standardized 1 string columns
+2026-08-07 08:22:41,771 | INFO | TaxiFlow | Added derived columns: trip_duration_min, pickup_hour, pickup_day, pickup_date, is_weekend, speed_mph, tip_pct
+2026-08-07 08:22:41,785 | INFO | TaxiFlow | Cleaning pipeline finished — 2,440,663 rows ready
+2026-08-07 08:22:43,259 | INFO | TaxiFlow | Saved cleaned data to data/processed/clean_trips.parquet
+2026-08-07 08:22:43,260 | INFO | TaxiFlow | Execution Time: 7.89 seconds
+2026-08-07 08:22:43,260 | INFO | TaxiFlow | Pipeline Finished Successfully
+2026-08-07 08:25:45,636 | INFO | TaxiFlow | Pipeline Started
+2026-08-07 08:25:45,636 | INFO | TaxiFlow | Reading parquet: data/raw/yellow_tripdata_2026-01.parquet
+2026-08-07 08:25:45,849 | INFO | TaxiFlow | Loaded 3,724,889 rows, 20 columns
+2026-08-07 08:25:45,849 | INFO | TaxiFlow | Schema check passed — all required columns present
+2026-08-07 08:25:45,957 | INFO | TaxiFlow | Starting validation on 3,724,889 rows
+2026-08-07 08:25:46,032 | WARNING | TaxiFlow | Rejected 48,722 rows — invalid_VendorID
+2026-08-07 08:25:47,228 | WARNING | TaxiFlow | Rejected 1,084,041 rows — invalid_RatecodeID
+2026-08-07 08:25:47,816 | WARNING | TaxiFlow | Rejected 39,482 rows — invalid_fare_amount
+2026-08-07 08:25:48,286 | WARNING | TaxiFlow | Rejected 22 rows — invalid_trip_distance
+2026-08-07 08:25:48,744 | WARNING | TaxiFlow | Rejected 542 rows — invalid_total_amount
+2026-08-07 08:25:49,159 | WARNING | TaxiFlow | Rejected 315 rows — pickup_not_before_dropoff
+2026-08-07 08:25:49,562 | WARNING | TaxiFlow | Rejected 29 rows — trip_too_long
+2026-08-07 08:25:49,978 | WARNING | TaxiFlow | Rejected 325 rows — zero_fare_zero_distance
+2026-08-07 08:25:50,386 | INFO | TaxiFlow | Validation complete — 2,551,411 valid, 1,173,478 rejected across 8 reasons
+2026-08-07 08:25:50,403 | INFO | TaxiFlow | Cleaning pipeline started on 2,551,411 rows
+2026-08-07 08:25:50,705 | INFO | TaxiFlow | Type casting complete — 6 columns transformed
+2026-08-07 08:25:51,012 | INFO | TaxiFlow | Null handling complete — 0 total values filled
+2026-08-07 08:25:51,225 | INFO | TaxiFlow | Capped 14 values in 'tip_amount' above 200.0
+2026-08-07 08:25:51,276 | INFO | TaxiFlow | Capped 5 values in 'tolls_amount' above 100.0
+2026-08-07 08:25:51,334 | INFO | TaxiFlow | Outlier capping complete — 19 values adjusted
+2026-08-07 08:25:52,969 | INFO | TaxiFlow | Removed 1 duplicate rows
+2026-08-07 08:25:53,162 | INFO | TaxiFlow | Standardized 1 string columns
+2026-08-07 08:25:54,167 | INFO | TaxiFlow | Added derived columns: trip_duration_min, pickup_hour, pickup_day, pickup_date, is_weekend, speed_mph, tip_pct
+2026-08-07 08:25:54,190 | INFO | TaxiFlow | Cleaning pipeline finished — 2,551,410 rows ready
+2026-08-07 08:25:56,646 | INFO | TaxiFlow | Saved cleaned data to data/processed/clean_trips.parquet
+2026-08-07 08:25:56,646 | INFO | TaxiFlow | Execution Time: 11.01 seconds
+2026-08-07 08:25:56,646 | INFO | TaxiFlow | Pipeline Finished Successfully
+2026-08-07 08:34:26,213 | INFO | TaxiFlow | Pipeline Started
+2026-08-07 08:34:26,213 | INFO | TaxiFlow | Reading parquet: data/raw/yellow_tripdata_2026-01.parquet
+2026-08-07 08:34:26,428 | INFO | TaxiFlow | Loaded 3,724,889 rows, 20 columns
+2026-08-07 08:34:26,429 | INFO | TaxiFlow | Schema check passed — all required columns present
+2026-08-07 08:34:26,559 | INFO | TaxiFlow | Starting validation on 3,724,889 rows
+2026-08-07 08:34:26,636 | WARNING | TaxiFlow | Rejected 48,722 rows — invalid_VendorID
+2026-08-07 08:34:27,883 | WARNING | TaxiFlow | Rejected 1,084,041 rows — invalid_store_and_fwd_flag
+2026-08-07 08:34:28,236 | WARNING | TaxiFlow | Rejected 39,482 rows — invalid_fare_amount
+2026-08-07 08:34:28,514 | WARNING | TaxiFlow | Rejected 22 rows — invalid_trip_distance
+2026-08-07 08:34:28,788 | WARNING | TaxiFlow | Rejected 542 rows — invalid_total_amount
+2026-08-07 08:34:29,075 | WARNING | TaxiFlow | Rejected 315 rows — pickup_not_before_dropoff
+2026-08-07 08:34:29,372 | WARNING | TaxiFlow | Rejected 29 rows — trip_too_long
+2026-08-07 08:34:29,639 | WARNING | TaxiFlow | Rejected 325 rows — zero_fare_zero_distance
+2026-08-07 08:34:29,937 | INFO | TaxiFlow | Validation complete — 2,551,411 valid, 1,173,478 rejected across 8 reasons
+2026-08-07 08:34:29,946 | INFO | TaxiFlow | Cleaning pipeline started on 2,551,411 rows
+2026-08-07 08:34:30,168 | INFO | TaxiFlow | Type casting complete — 6 columns transformed
+2026-08-07 08:34:30,425 | INFO | TaxiFlow | Null handling complete — 0 total values filled
+2026-08-07 08:34:30,556 | INFO | TaxiFlow | Capped 14 values in 'tip_amount' above 200.0
+2026-08-07 08:34:30,576 | INFO | TaxiFlow | Capped 5 values in 'tolls_amount' above 100.0
+2026-08-07 08:34:30,601 | INFO | TaxiFlow | Outlier capping complete — 19 values adjusted
+2026-08-07 08:34:32,114 | INFO | TaxiFlow | Removed 1 duplicate rows
+2026-08-07 08:34:32,246 | INFO | TaxiFlow | Standardized 1 string columns
+2026-08-07 08:34:32,853 | INFO | TaxiFlow | Added derived columns: trip_duration_min, pickup_hour, pickup_day, pickup_date, is_weekend, speed_mph, tip_pct
+2026-08-07 08:34:32,872 | INFO | TaxiFlow | Cleaning pipeline finished — 2,551,410 rows ready
+2026-08-07 08:34:34,385 | INFO | TaxiFlow | Saved cleaned data to data/processed/clean_trips.parquet
+2026-08-07 08:34:34,385 | INFO | TaxiFlow | Execution Time: 8.17 seconds
+2026-08-07 08:34:34,385 | INFO | TaxiFlow | Pipeline Finished Successfully
+2026-08-07 08:35:10,966 | INFO | TaxiFlow | Pipeline Started
+2026-08-07 08:35:10,967 | INFO | TaxiFlow | Reading parquet: data/raw/yellow_tripdata_2026-01.parquet
+2026-08-07 08:35:11,202 | INFO | TaxiFlow | Loaded 3,724,889 rows, 20 columns
+2026-08-07 08:35:11,203 | INFO | TaxiFlow | Schema check passed — all required columns present
+2026-08-07 08:35:11,354 | INFO | TaxiFlow | Starting validation on 3,724,889 rows
+2026-08-07 08:35:11,468 | WARNING | TaxiFlow | Rejected 48,722 rows — invalid_VendorID
+2026-08-07 08:35:12,717 | WARNING | TaxiFlow | Rejected 1,084,041 rows — invalid_payment_type
+2026-08-07 08:35:13,030 | WARNING | TaxiFlow | Rejected 39,482 rows — invalid_fare_amount
+2026-08-07 08:35:13,318 | WARNING | TaxiFlow | Rejected 22 rows — invalid_trip_distance
+2026-08-07 08:35:13,606 | WARNING | TaxiFlow | Rejected 542 rows — invalid_total_amount
+2026-08-07 08:35:13,891 | WARNING | TaxiFlow | Rejected 315 rows — pickup_not_before_dropoff
+2026-08-07 08:35:14,202 | WARNING | TaxiFlow | Rejected 29 rows — trip_too_long
+2026-08-07 08:35:14,459 | WARNING | TaxiFlow | Rejected 325 rows — zero_fare_zero_distance
+2026-08-07 08:35:14,735 | INFO | TaxiFlow | Validation complete — 2,551,411 valid, 1,173,478 rejected across 8 reasons
+2026-08-07 08:35:14,745 | INFO | TaxiFlow | Cleaning pipeline started on 2,551,411 rows
+2026-08-07 08:35:14,959 | INFO | TaxiFlow | Type casting complete — 6 columns transformed
+2026-08-07 08:35:15,206 | INFO | TaxiFlow | Null handling complete — 0 total values filled
+2026-08-07 08:35:15,352 | INFO | TaxiFlow | Capped 14 values in 'tip_amount' above 200.0
+2026-08-07 08:35:15,371 | INFO | TaxiFlow | Capped 5 values in 'tolls_amount' above 100.0
+2026-08-07 08:35:15,393 | INFO | TaxiFlow | Outlier capping complete — 19 values adjusted
+2026-08-07 08:35:16,876 | INFO | TaxiFlow | Removed 1 duplicate rows
+2026-08-07 08:35:17,029 | INFO | TaxiFlow | Standardized 1 string columns
+2026-08-07 08:35:17,647 | INFO | TaxiFlow | Added derived columns: trip_duration_min, pickup_hour, pickup_day, pickup_date, is_weekend, speed_mph, tip_pct
+2026-08-07 08:35:17,665 | INFO | TaxiFlow | Cleaning pipeline finished — 2,551,410 rows ready
+2026-08-07 08:35:19,191 | INFO | TaxiFlow | Saved cleaned data to data/processed/clean_trips.parquet
+2026-08-07 08:35:19,192 | INFO | TaxiFlow | Execution Time: 8.22 seconds
+2026-08-07 08:35:19,192 | INFO | TaxiFlow | Pipeline Finished Successfully
+2026-08-07 08:36:10,614 | INFO | TaxiFlow | Pipeline Started
+2026-08-07 08:36:10,614 | INFO | TaxiFlow | Reading parquet: data/raw/yellow_tripdata_2026-01.parquet
+2026-08-07 08:36:10,820 | INFO | TaxiFlow | Loaded 3,724,889 rows, 20 columns
+2026-08-07 08:36:10,820 | INFO | TaxiFlow | Schema check passed — all required columns present
+2026-08-07 08:36:10,928 | INFO | TaxiFlow | Starting validation on 3,724,889 rows
+2026-08-07 08:36:11,041 | WARNING | TaxiFlow | Rejected 48,722 rows — invalid_VendorID
+2026-08-07 08:36:12,276 | WARNING | TaxiFlow | Rejected 1,084,041 rows — invalid_payment_type
+2026-08-07 08:36:12,594 | WARNING | TaxiFlow | Rejected 39,482 rows — invalid_fare_amount
+2026-08-07 08:36:12,874 | WARNING | TaxiFlow | Rejected 22 rows — invalid_trip_distance
+2026-08-07 08:36:13,141 | WARNING | TaxiFlow | Rejected 542 rows — invalid_total_amount
+2026-08-07 08:36:13,479 | WARNING | TaxiFlow | Rejected 315 rows — pickup_not_before_dropoff
+2026-08-07 08:36:13,784 | WARNING | TaxiFlow | Rejected 29 rows — trip_too_long
+2026-08-07 08:36:14,040 | WARNING | TaxiFlow | Rejected 325 rows — zero_fare_zero_distance
+2026-08-07 08:36:14,336 | INFO | TaxiFlow | Validation complete — 2,551,411 valid, 1,173,478 rejected across 8 reasons
+2026-08-07 08:36:14,345 | INFO | TaxiFlow | Cleaning pipeline started on 2,551,411 rows
+2026-08-07 08:36:14,546 | INFO | TaxiFlow | Type casting complete — 6 columns transformed
+2026-08-07 08:36:14,802 | INFO | TaxiFlow | Null handling complete — 0 total values filled
+2026-08-07 08:36:14,940 | INFO | TaxiFlow | Capped 14 values in 'tip_amount' above 200.0
+2026-08-07 08:36:14,961 | INFO | TaxiFlow | Capped 5 values in 'tolls_amount' above 100.0
+2026-08-07 08:36:14,987 | INFO | TaxiFlow | Outlier capping complete — 19 values adjusted
+2026-08-07 08:36:16,385 | INFO | TaxiFlow | Removed 1 duplicate rows
+2026-08-07 08:36:16,525 | INFO | TaxiFlow | Standardized 1 string columns
+2026-08-07 08:36:17,142 | INFO | TaxiFlow | Added derived columns: trip_duration_min, pickup_hour, pickup_day, pickup_date, is_weekend, speed_mph, tip_pct
+2026-08-07 08:36:17,159 | INFO | TaxiFlow | Cleaning pipeline finished — 2,551,410 rows ready
+2026-08-07 08:36:18,700 | INFO | TaxiFlow | Saved cleaned data to data/processed/clean_trips.parquet
+2026-08-07 08:36:18,700 | INFO | TaxiFlow | Execution Time: 8.09 seconds
+2026-08-07 08:36:18,701 | INFO | TaxiFlow | Pipeline Finished Successfully
+2026-08-07 08:48:54,023 | INFO | TaxiFlow | Pipeline Started
+2026-08-07 08:48:54,023 | INFO | TaxiFlow | Reading parquet: data/raw/yellow_tripdata_2026-01.parquet
+2026-08-07 08:48:54,334 | INFO | TaxiFlow | Loaded 3,724,889 rows, 20 columns
+2026-08-07 08:48:54,336 | INFO | TaxiFlow | Schema check passed — all required columns present
+2026-08-07 08:48:54,443 | INFO | TaxiFlow | Starting validation on 3,724,889 rows
+2026-08-07 08:48:54,524 | WARNING | TaxiFlow | Rejected 48,722 rows — invalid_VendorID
+2026-08-07 08:48:55,778 | WARNING | TaxiFlow | Rejected 39,521 rows — invalid_fare_amount
+2026-08-07 08:48:56,182 | WARNING | TaxiFlow | Rejected 138 rows — invalid_trip_distance
+2026-08-07 08:48:56,579 | WARNING | TaxiFlow | Rejected 542 rows — invalid_total_amount
+2026-08-07 08:48:56,947 | WARNING | TaxiFlow | Rejected 363 rows — pickup_not_before_dropoff
+2026-08-07 08:48:57,343 | WARNING | TaxiFlow | Rejected 31 rows — trip_too_long
+2026-08-07 08:48:57,687 | WARNING | TaxiFlow | Rejected 333 rows — zero_fare_zero_distance
+2026-08-07 08:48:58,024 | INFO | TaxiFlow | Validation complete — 3,635,239 valid, 89,650 rejected across 7 reasons
+2026-08-07 08:48:58,028 | INFO | TaxiFlow | Cleaning pipeline started on 3,635,239 rows
+2026-08-07 08:48:58,315 | INFO | TaxiFlow | Type casting complete — 6 columns transformed
+2026-08-07 08:48:58,644 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'passenger_count' with 1
+2026-08-07 08:48:58,652 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'RatecodeID' with 99
+2026-08-07 08:48:58,741 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'store_and_fwd_flag' with N
+2026-08-07 08:48:58,780 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'congestion_surcharge' with 0.0
+2026-08-07 08:48:58,798 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'Airport_fee' with 0.0
+2026-08-07 08:48:58,815 | INFO | TaxiFlow | Remapped 1,083,828 payment_type=0 to 5 (Unknown)
+2026-08-07 08:48:58,815 | INFO | TaxiFlow | Null handling complete — 6,502,968 total values filled
+2026-08-07 08:48:58,987 | INFO | TaxiFlow | Capped 14 values in 'tip_amount' above 200.0
+2026-08-07 08:48:59,014 | INFO | TaxiFlow | Capped 5 values in 'tolls_amount' above 100.0
+2026-08-07 08:48:59,049 | INFO | TaxiFlow | Outlier capping complete — 19 values adjusted
+2026-08-07 08:49:01,297 | INFO | TaxiFlow | Removed 1 duplicate rows
+2026-08-07 08:49:01,482 | INFO | TaxiFlow | Standardized 1 string columns
+2026-08-07 08:49:03,795 | INFO | TaxiFlow | Added derived columns: trip_duration_min, pickup_hour, pickup_day, pickup_date, is_weekend, speed_mph, tip_pct
+2026-08-07 08:49:03,868 | INFO | TaxiFlow | Cleaning pipeline finished — 3,635,238 rows ready
+2026-08-07 08:49:09,943 | INFO | TaxiFlow | Saved cleaned data to data/processed/clean_trips.parquet
+2026-08-07 08:49:09,943 | INFO | TaxiFlow | Execution Time: 15.92 seconds
+2026-08-07 08:49:09,943 | INFO | TaxiFlow | Pipeline Finished Successfully
+2026-08-07 09:32:06,912 | INFO | TaxiFlow | Pipeline Started
+2026-08-07 09:32:06,913 | INFO | TaxiFlow | Reading parquet: data/raw/yellow_tripdata_2026-01.parquet
+2026-08-07 09:32:07,292 | INFO | TaxiFlow | Loaded 3,724,889 rows, 20 columns
+2026-08-07 09:32:07,295 | INFO | TaxiFlow | Schema check passed — all required columns present
+2026-08-07 09:32:07,458 | INFO | TaxiFlow | Starting validation on 3,724,889 rows
+2026-08-07 09:32:07,552 | WARNING | TaxiFlow | Rejected 48,722 rows — invalid_VendorID
+2026-08-07 09:32:08,808 | WARNING | TaxiFlow | Rejected 39,521 rows — invalid_fare_amount
+2026-08-07 09:32:09,224 | WARNING | TaxiFlow | Rejected 138 rows — invalid_trip_distance
+2026-08-07 09:32:09,635 | WARNING | TaxiFlow | Rejected 542 rows — invalid_total_amount
+2026-08-07 09:32:10,031 | WARNING | TaxiFlow | Rejected 363 rows — pickup_not_before_dropoff
+2026-08-07 09:32:10,439 | WARNING | TaxiFlow | Rejected 31 rows — trip_too_long
+2026-08-07 09:32:10,802 | WARNING | TaxiFlow | Rejected 333 rows — zero_fare_zero_distance
+2026-08-07 09:32:11,142 | INFO | TaxiFlow | Validation complete — 3,635,239 valid, 89,650 rejected across 7 reasons
+2026-08-07 09:32:11,146 | INFO | TaxiFlow | Cleaning pipeline started on 3,635,239 rows
+2026-08-07 09:32:11,520 | INFO | TaxiFlow | Type casting complete — 6 columns transformed
+2026-08-07 09:32:12,013 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'passenger_count' with 1
+2026-08-07 09:32:12,022 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'RatecodeID' with 99
+2026-08-07 09:32:12,117 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'store_and_fwd_flag' with N
+2026-08-07 09:32:12,166 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'congestion_surcharge' with 0.0
+2026-08-07 09:32:12,185 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'Airport_fee' with 0.0
+2026-08-07 09:32:12,203 | INFO | TaxiFlow | Remapped 1,083,828 payment_type=0 to 5 (Unknown)
+2026-08-07 09:32:12,204 | INFO | TaxiFlow | Null handling complete — 6,502,968 total values filled
+2026-08-07 09:32:12,414 | INFO | TaxiFlow | Capped 14 values in 'tip_amount' above 200.0
+2026-08-07 09:32:12,456 | INFO | TaxiFlow | Capped 5 values in 'tolls_amount' above 100.0
+2026-08-07 09:32:12,498 | INFO | TaxiFlow | Outlier capping complete — 19 values adjusted
+2026-08-07 09:32:15,373 | INFO | TaxiFlow | Removed 1 duplicate rows
+2026-08-07 09:32:15,582 | INFO | TaxiFlow | Standardized 1 string columns
+2026-08-07 09:32:16,447 | INFO | TaxiFlow | Added derived columns: trip_duration_min, pickup_hour, pickup_day, pickup_date, is_weekend, speed_mph, tip_pct
+2026-08-07 09:32:16,483 | INFO | TaxiFlow | Cleaning pipeline finished — 3,635,238 rows ready
+2026-08-07 09:32:18,572 | INFO | TaxiFlow | Saved cleaned data to data/processed/clean_trips.parquet
+2026-08-07 09:32:18,917 | INFO | TaxiFlow | Database engine created: localhost:5432/taxiflow
+2026-08-07 09:32:19,164 | INFO | TaxiFlow | All tables created (if not already existing)
+2026-08-07 09:32:19,173 | INFO | TaxiFlow | Seeded vendor 1: Creative Mobile Technologies
+2026-08-07 09:32:19,174 | INFO | TaxiFlow | Seeded vendor 2: VeriFone Inc.
+2026-08-07 09:32:19,177 | INFO | TaxiFlow | Seeded payment_type 1: Credit card
+2026-08-07 09:32:19,178 | INFO | TaxiFlow | Seeded payment_type 2: Cash
+2026-08-07 09:32:19,178 | INFO | TaxiFlow | Seeded payment_type 3: No charge
+2026-08-07 09:32:19,179 | INFO | TaxiFlow | Seeded payment_type 4: Dispute
+2026-08-07 09:32:19,180 | INFO | TaxiFlow | Seeded payment_type 5: Unknown
+2026-08-07 09:32:19,181 | INFO | TaxiFlow | Seeded payment_type 6: Voided trip
+2026-08-07 09:32:19,184 | INFO | TaxiFlow | Seeded rate_code 1: Standard rate
+2026-08-07 09:32:19,185 | INFO | TaxiFlow | Seeded rate_code 2: JFK
+2026-08-07 09:32:19,186 | INFO | TaxiFlow | Seeded rate_code 3: Newark
+2026-08-07 09:32:19,187 | INFO | TaxiFlow | Seeded rate_code 4: Nassau or Westchester
+2026-08-07 09:32:19,188 | INFO | TaxiFlow | Seeded rate_code 5: Negotiated fare
+2026-08-07 09:32:19,188 | INFO | TaxiFlow | Seeded rate_code 6: Group ride
+2026-08-07 09:32:19,189 | INFO | TaxiFlow | Seeded rate_code 99: Other / Unknown
+2026-08-07 09:32:19,195 | INFO | TaxiFlow | Lookup tables seeded (vendors, payment_types, rate_codes)
+2026-08-07 09:32:19,327 | INFO | TaxiFlow | Seeded 265 locations from data/raw/taxi_zone_lookup.csv
+2026-08-07 09:32:19,327 | INFO | TaxiFlow | Seeding complete
+2026-08-07 09:32:19,330 | INFO | TaxiFlow | Truncated existing taxi_trips rows (rerun-safe)
+2026-08-07 09:32:38,661 | INFO | TaxiFlow | Prepared 3,635,238 trip records for insert
+2026-08-07 09:32:47,143 | INFO | TaxiFlow | Loaded batch   50,000 / 3,635,238 rows (1.4%)
+2026-08-07 09:32:55,359 | INFO | TaxiFlow | Loaded batch  100,000 / 3,635,238 rows (2.8%)
+2026-08-07 09:33:03,614 | INFO | TaxiFlow | Loaded batch  150,000 / 3,635,238 rows (4.1%)
+2026-08-07 09:33:14,554 | INFO | TaxiFlow | Loaded batch  200,000 / 3,635,238 rows (5.5%)
+2026-08-07 09:33:25,737 | INFO | TaxiFlow | Loaded batch  250,000 / 3,635,238 rows (6.9%)
+2026-08-07 09:33:36,915 | INFO | TaxiFlow | Loaded batch  300,000 / 3,635,238 rows (8.3%)
+2026-08-07 09:33:48,196 | INFO | TaxiFlow | Loaded batch  350,000 / 3,635,238 rows (9.6%)
+2026-08-07 09:34:00,501 | INFO | TaxiFlow | Loaded batch  400,000 / 3,635,238 rows (11.0%)
+2026-08-07 09:34:11,795 | INFO | TaxiFlow | Loaded batch  450,000 / 3,635,238 rows (12.4%)
+2026-08-07 09:34:23,174 | INFO | TaxiFlow | Loaded batch  500,000 / 3,635,238 rows (13.8%)
+2026-08-07 09:34:34,328 | INFO | TaxiFlow | Loaded batch  550,000 / 3,635,238 rows (15.1%)
+2026-08-07 09:34:45,677 | INFO | TaxiFlow | Loaded batch  600,000 / 3,635,238 rows (16.5%)
+2026-08-07 09:34:56,518 | INFO | TaxiFlow | Loaded batch  650,000 / 3,635,238 rows (17.9%)
+2026-08-07 09:35:07,808 | INFO | TaxiFlow | Loaded batch  700,000 / 3,635,238 rows (19.3%)
+2026-08-07 09:35:19,021 | INFO | TaxiFlow | Loaded batch  750,000 / 3,635,238 rows (20.6%)
+2026-08-07 09:35:30,527 | INFO | TaxiFlow | Loaded batch  800,000 / 3,635,238 rows (22.0%)
+2026-08-07 09:35:41,971 | INFO | TaxiFlow | Loaded batch  850,000 / 3,635,238 rows (23.4%)
+2026-08-07 09:35:53,266 | INFO | TaxiFlow | Loaded batch  900,000 / 3,635,238 rows (24.8%)
+2026-08-07 09:36:05,664 | INFO | TaxiFlow | Loaded batch  950,000 / 3,635,238 rows (26.1%)
+2026-08-07 09:36:16,989 | INFO | TaxiFlow | Loaded batch 1,000,000 / 3,635,238 rows (27.5%)
+2026-08-07 09:36:28,212 | INFO | TaxiFlow | Loaded batch 1,050,000 / 3,635,238 rows (28.9%)
+2026-08-07 09:36:39,505 | INFO | TaxiFlow | Loaded batch 1,100,000 / 3,635,238 rows (30.3%)
+2026-08-07 09:36:50,778 | INFO | TaxiFlow | Loaded batch 1,150,000 / 3,635,238 rows (31.6%)
+2026-08-07 09:37:02,044 | INFO | TaxiFlow | Loaded batch 1,200,000 / 3,635,238 rows (33.0%)
+2026-08-07 09:37:13,387 | INFO | TaxiFlow | Loaded batch 1,250,000 / 3,635,238 rows (34.4%)
+2026-08-07 09:37:24,534 | INFO | TaxiFlow | Loaded batch 1,300,000 / 3,635,238 rows (35.8%)
+2026-08-07 09:37:35,737 | INFO | TaxiFlow | Loaded batch 1,350,000 / 3,635,238 rows (37.1%)
+2026-08-07 09:37:46,849 | INFO | TaxiFlow | Loaded batch 1,400,000 / 3,635,238 rows (38.5%)
+2026-08-07 09:37:58,030 | INFO | TaxiFlow | Loaded batch 1,450,000 / 3,635,238 rows (39.9%)
+2026-08-07 09:38:10,504 | INFO | TaxiFlow | Loaded batch 1,500,000 / 3,635,238 rows (41.3%)
+2026-08-07 09:38:21,605 | INFO | TaxiFlow | Loaded batch 1,550,000 / 3,635,238 rows (42.6%)
+2026-08-07 09:38:32,771 | INFO | TaxiFlow | Loaded batch 1,600,000 / 3,635,238 rows (44.0%)
+2026-08-07 09:38:44,058 | INFO | TaxiFlow | Loaded batch 1,650,000 / 3,635,238 rows (45.4%)
+2026-08-07 09:38:55,630 | INFO | TaxiFlow | Loaded batch 1,700,000 / 3,635,238 rows (46.8%)
+2026-08-07 09:39:06,992 | INFO | TaxiFlow | Loaded batch 1,750,000 / 3,635,238 rows (48.1%)
+2026-08-07 09:39:18,370 | INFO | TaxiFlow | Loaded batch 1,800,000 / 3,635,238 rows (49.5%)
+2026-08-07 09:39:29,756 | INFO | TaxiFlow | Loaded batch 1,850,000 / 3,635,238 rows (50.9%)
+2026-08-07 09:39:41,019 | INFO | TaxiFlow | Loaded batch 1,900,000 / 3,635,238 rows (52.3%)
+2026-08-07 09:39:52,378 | INFO | TaxiFlow | Loaded batch 1,950,000 / 3,635,238 rows (53.6%)
+2026-08-07 09:40:03,771 | INFO | TaxiFlow | Loaded batch 2,000,000 / 3,635,238 rows (55.0%)
+2026-08-07 09:40:15,236 | INFO | TaxiFlow | Loaded batch 2,050,000 / 3,635,238 rows (56.4%)
+2026-08-07 09:40:27,736 | INFO | TaxiFlow | Loaded batch 2,100,000 / 3,635,238 rows (57.8%)
+2026-08-07 09:40:39,025 | INFO | TaxiFlow | Loaded batch 2,150,000 / 3,635,238 rows (59.1%)
+2026-08-07 09:40:50,235 | INFO | TaxiFlow | Loaded batch 2,200,000 / 3,635,238 rows (60.5%)
+2026-08-07 09:41:01,527 | INFO | TaxiFlow | Loaded batch 2,250,000 / 3,635,238 rows (61.9%)
+2026-08-07 09:41:12,944 | INFO | TaxiFlow | Loaded batch 2,300,000 / 3,635,238 rows (63.3%)
+2026-08-07 09:41:24,307 | INFO | TaxiFlow | Loaded batch 2,350,000 / 3,635,238 rows (64.6%)
+2026-08-07 09:41:35,609 | INFO | TaxiFlow | Loaded batch 2,400,000 / 3,635,238 rows (66.0%)
+2026-08-07 09:41:46,694 | INFO | TaxiFlow | Loaded batch 2,450,000 / 3,635,238 rows (67.4%)
+2026-08-07 09:41:58,630 | INFO | TaxiFlow | Loaded batch 2,500,000 / 3,635,238 rows (68.8%)
+2026-08-07 09:42:09,924 | INFO | TaxiFlow | Loaded batch 2,550,000 / 3,635,238 rows (70.1%)
+2026-08-07 09:42:21,455 | INFO | TaxiFlow | Loaded batch 2,600,000 / 3,635,238 rows (71.5%)
+2026-08-07 09:42:37,527 | INFO | TaxiFlow | Loaded batch 2,650,000 / 3,635,238 rows (72.9%)
+2026-08-07 09:42:49,381 | INFO | TaxiFlow | Loaded batch 2,700,000 / 3,635,238 rows (74.3%)
+2026-08-07 09:43:01,328 | INFO | TaxiFlow | Loaded batch 2,750,000 / 3,635,238 rows (75.6%)
+2026-08-07 09:43:12,475 | INFO | TaxiFlow | Loaded batch 2,800,000 / 3,635,238 rows (77.0%)
+2026-08-07 09:43:23,532 | INFO | TaxiFlow | Loaded batch 2,850,000 / 3,635,238 rows (78.4%)
+2026-08-07 09:43:34,700 | INFO | TaxiFlow | Loaded batch 2,900,000 / 3,635,238 rows (79.8%)
+2026-08-07 09:43:46,109 | INFO | TaxiFlow | Loaded batch 2,950,000 / 3,635,238 rows (81.2%)
+2026-08-07 09:43:57,354 | INFO | TaxiFlow | Loaded batch 3,000,000 / 3,635,238 rows (82.5%)
+2026-08-07 09:44:08,697 | INFO | TaxiFlow | Loaded batch 3,050,000 / 3,635,238 rows (83.9%)
+2026-08-07 09:44:19,921 | INFO | TaxiFlow | Loaded batch 3,100,000 / 3,635,238 rows (85.3%)
+2026-08-07 09:44:31,102 | INFO | TaxiFlow | Loaded batch 3,150,000 / 3,635,238 rows (86.7%)
+2026-08-07 09:44:43,468 | INFO | TaxiFlow | Loaded batch 3,200,000 / 3,635,238 rows (88.0%)
+2026-08-07 09:44:54,612 | INFO | TaxiFlow | Loaded batch 3,250,000 / 3,635,238 rows (89.4%)
+2026-08-07 09:45:05,694 | INFO | TaxiFlow | Loaded batch 3,300,000 / 3,635,238 rows (90.8%)
+2026-08-07 09:45:16,732 | INFO | TaxiFlow | Loaded batch 3,350,000 / 3,635,238 rows (92.2%)
+2026-08-07 09:45:27,729 | INFO | TaxiFlow | Loaded batch 3,400,000 / 3,635,238 rows (93.5%)
+2026-08-07 09:45:38,761 | INFO | TaxiFlow | Loaded batch 3,450,000 / 3,635,238 rows (94.9%)
+2026-08-07 09:45:49,679 | INFO | TaxiFlow | Loaded batch 3,500,000 / 3,635,238 rows (96.3%)
+2026-08-07 09:46:00,833 | INFO | TaxiFlow | Loaded batch 3,550,000 / 3,635,238 rows (97.7%)
+2026-08-07 09:46:11,940 | INFO | TaxiFlow | Loaded batch 3,600,000 / 3,635,238 rows (99.0%)
+2026-08-07 09:46:19,656 | INFO | TaxiFlow | Loaded batch 3,635,238 / 3,635,238 rows (100.0%)
+2026-08-07 09:46:19,657 | INFO | TaxiFlow | Loading complete — 3,635,238 rows in 820.99s (4,428 rows/sec)
+2026-08-07 09:46:20,662 | INFO | TaxiFlow | Database load complete: 3,635,238 trips
+2026-08-07 09:46:20,668 | INFO | TaxiFlow | Execution Time: 853.76 seconds
+2026-08-07 09:46:20,668 | INFO | TaxiFlow | Pipeline Finished Successfully
+2026-08-07 09:54:21,730 | INFO | TaxiFlow | Pipeline Started
+2026-08-07 09:54:21,731 | INFO | TaxiFlow | Reading parquet: data/raw/yellow_tripdata_2026-01.parquet
+2026-08-07 09:54:22,083 | INFO | TaxiFlow | Loaded 3,724,889 rows, 20 columns
+2026-08-07 09:54:22,086 | INFO | TaxiFlow | Schema check passed — all required columns present
+2026-08-07 09:54:22,242 | INFO | TaxiFlow | Starting validation on 3,724,889 rows
+2026-08-07 09:54:22,333 | WARNING | TaxiFlow | Rejected 48,722 rows — invalid_VendorID
+2026-08-07 09:54:23,618 | WARNING | TaxiFlow | Rejected 39,521 rows — invalid_fare_amount
+2026-08-07 09:54:23,972 | WARNING | TaxiFlow | Rejected 138 rows — invalid_trip_distance
+2026-08-07 09:54:24,347 | WARNING | TaxiFlow | Rejected 542 rows — invalid_total_amount
+2026-08-07 09:54:24,710 | WARNING | TaxiFlow | Rejected 363 rows — pickup_not_before_dropoff
+2026-08-07 09:54:25,100 | WARNING | TaxiFlow | Rejected 31 rows — trip_too_long
+2026-08-07 09:54:25,468 | WARNING | TaxiFlow | Rejected 333 rows — zero_fare_zero_distance
+2026-08-07 09:54:25,809 | INFO | TaxiFlow | Validation complete — 3,635,239 valid, 89,650 rejected across 7 reasons
+2026-08-07 09:54:25,817 | INFO | TaxiFlow | Cleaning pipeline started on 3,635,239 rows
+2026-08-07 09:54:26,091 | INFO | TaxiFlow | Type casting complete — 6 columns transformed
+2026-08-07 09:54:26,433 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'passenger_count' with 1
+2026-08-07 09:54:26,443 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'RatecodeID' with 99
+2026-08-07 09:54:26,554 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'store_and_fwd_flag' with N
+2026-08-07 09:54:26,631 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'congestion_surcharge' with 0.0
+2026-08-07 09:54:26,659 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'Airport_fee' with 0.0
+2026-08-07 09:54:26,691 | INFO | TaxiFlow | Remapped 1,083,828 payment_type=0 to 5 (Unknown)
+2026-08-07 09:54:26,691 | INFO | TaxiFlow | Null handling complete — 6,502,968 total values filled
+2026-08-07 09:54:26,978 | INFO | TaxiFlow | Capped 14 values in 'tip_amount' above 200.0
+2026-08-07 09:54:27,015 | INFO | TaxiFlow | Capped 5 values in 'tolls_amount' above 100.0
+2026-08-07 09:54:27,066 | INFO | TaxiFlow | Outlier capping complete — 19 values adjusted
+2026-08-07 09:54:30,041 | INFO | TaxiFlow | Removed 1 duplicate rows
+2026-08-07 09:54:30,230 | INFO | TaxiFlow | Standardized 1 string columns
+2026-08-07 09:54:31,053 | INFO | TaxiFlow | Added derived columns: trip_duration_min, pickup_hour, pickup_day, pickup_date, is_weekend, speed_mph, tip_pct
+2026-08-07 09:54:31,073 | INFO | TaxiFlow | Cleaning pipeline finished — 3,635,238 rows ready
+2026-08-07 09:54:33,113 | INFO | TaxiFlow | Saved cleaned data to data/processed/clean_trips.parquet
+2026-08-07 09:54:33,445 | INFO | TaxiFlow | Database engine created: localhost:5432/taxiflow
+2026-08-07 09:54:33,519 | INFO | TaxiFlow | All tables created (if not already existing)
+2026-08-07 09:54:33,541 | INFO | TaxiFlow | Lookup tables seeded (vendors, payment_types, rate_codes)
+2026-08-07 09:54:33,649 | INFO | TaxiFlow | Seeded 0 locations from data/raw/taxi_zone_lookup.csv
+2026-08-07 09:54:33,649 | INFO | TaxiFlow | Seeding complete
+2026-08-07 09:54:44,437 | INFO | TaxiFlow | Truncated existing taxi_trips rows (rerun-safe)
+2026-08-07 09:55:01,394 | ERROR | TaxiFlow | COPY failed: 'Cursor' object has no attribute 'copy_expert'
+2026-08-07 09:55:01,395 | WARNING | TaxiFlow | COPY unavailable ('Cursor' object has no attribute 'copy_expert') — falling back to batched inserts
+2026-08-07 10:03:38,607 | INFO | TaxiFlow | Pipeline Started
+2026-08-07 10:03:38,607 | INFO | TaxiFlow | Reading parquet: data/raw/yellow_tripdata_2026-01.parquet
+2026-08-07 10:03:38,889 | INFO | TaxiFlow | Loaded 3,724,889 rows, 20 columns
+2026-08-07 10:03:38,892 | INFO | TaxiFlow | Schema check passed — all required columns present
+2026-08-07 10:03:39,021 | INFO | TaxiFlow | Starting validation on 3,724,889 rows
+2026-08-07 10:03:39,101 | WARNING | TaxiFlow | Rejected 48,722 rows — invalid_VendorID
+2026-08-07 10:03:40,270 | WARNING | TaxiFlow | Rejected 39,521 rows — invalid_fare_amount
+2026-08-07 10:03:40,645 | WARNING | TaxiFlow | Rejected 138 rows — invalid_trip_distance
+2026-08-07 10:03:41,051 | WARNING | TaxiFlow | Rejected 542 rows — invalid_total_amount
+2026-08-07 10:03:41,420 | WARNING | TaxiFlow | Rejected 363 rows — pickup_not_before_dropoff
+2026-08-07 10:03:41,832 | WARNING | TaxiFlow | Rejected 31 rows — trip_too_long
+2026-08-07 10:03:42,195 | WARNING | TaxiFlow | Rejected 333 rows — zero_fare_zero_distance
+2026-08-07 10:03:42,561 | INFO | TaxiFlow | Validation complete — 3,635,239 valid, 89,650 rejected across 7 reasons
+2026-08-07 10:03:42,565 | INFO | TaxiFlow | Cleaning pipeline started on 3,635,239 rows
+2026-08-07 10:03:42,863 | INFO | TaxiFlow | Type casting complete — 6 columns transformed
+2026-08-07 10:03:43,157 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'passenger_count' with 1
+2026-08-07 10:03:43,164 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'RatecodeID' with 99
+2026-08-07 10:03:43,246 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'store_and_fwd_flag' with N
+2026-08-07 10:03:43,292 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'congestion_surcharge' with 0.0
+2026-08-07 10:03:43,308 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'Airport_fee' with 0.0
+2026-08-07 10:03:43,325 | INFO | TaxiFlow | Remapped 1,083,828 payment_type=0 to 5 (Unknown)
+2026-08-07 10:03:43,325 | INFO | TaxiFlow | Null handling complete — 6,502,968 total values filled
+2026-08-07 10:03:43,492 | INFO | TaxiFlow | Capped 14 values in 'tip_amount' above 200.0
+2026-08-07 10:03:43,524 | INFO | TaxiFlow | Capped 5 values in 'tolls_amount' above 100.0
+2026-08-07 10:03:43,557 | INFO | TaxiFlow | Outlier capping complete — 19 values adjusted
+2026-08-07 10:03:45,607 | INFO | TaxiFlow | Removed 1 duplicate rows
+2026-08-07 10:03:45,783 | INFO | TaxiFlow | Standardized 1 string columns
+2026-08-07 10:03:46,562 | INFO | TaxiFlow | Added derived columns: trip_duration_min, pickup_hour, pickup_day, pickup_date, is_weekend, speed_mph, tip_pct
+2026-08-07 10:03:46,582 | INFO | TaxiFlow | Cleaning pipeline finished — 3,635,238 rows ready
+2026-08-07 10:03:48,649 | INFO | TaxiFlow | Saved cleaned data to data/processed/clean_trips.parquet
+2026-08-07 10:03:48,973 | INFO | TaxiFlow | Database engine created: localhost:5432/taxiflow
+2026-08-07 10:03:49,058 | INFO | TaxiFlow | All tables created (if not already existing)
+2026-08-07 10:03:49,086 | INFO | TaxiFlow | Lookup tables seeded (vendors, payment_types, rate_codes)
+2026-08-07 10:03:49,185 | INFO | TaxiFlow | Seeded 0 locations from data/raw/taxi_zone_lookup.csv
+2026-08-07 10:03:49,186 | INFO | TaxiFlow | Seeding complete
+2026-08-07 10:03:51,904 | INFO | TaxiFlow | Truncated existing taxi_trips rows (rerun-safe)
+2026-08-07 10:04:08,717 | ERROR | TaxiFlow | COPY failed: '_GeneratorContextManager' object has no attribute 'write'
+2026-08-07 10:04:08,717 | WARNING | TaxiFlow | COPY unavailable ('_GeneratorContextManager' object has no attribute 'write') — falling back to batched inserts
+2026-08-07 10:13:26,893 | INFO | TaxiFlow | Pipeline Started
+2026-08-07 10:13:26,893 | INFO | TaxiFlow | Reading parquet: data/raw/yellow_tripdata_2026-01.parquet
+2026-08-07 10:13:27,178 | INFO | TaxiFlow | Loaded 3,724,889 rows, 20 columns
+2026-08-07 10:13:27,182 | INFO | TaxiFlow | Schema check passed — all required columns present
+2026-08-07 10:13:27,330 | INFO | TaxiFlow | Starting validation on 3,724,889 rows
+2026-08-07 10:13:27,408 | WARNING | TaxiFlow | Rejected 48,722 rows — invalid_VendorID
+2026-08-07 10:13:28,530 | WARNING | TaxiFlow | Rejected 39,521 rows — invalid_fare_amount
+2026-08-07 10:13:28,902 | WARNING | TaxiFlow | Rejected 138 rows — invalid_trip_distance
+2026-08-07 10:13:29,265 | WARNING | TaxiFlow | Rejected 542 rows — invalid_total_amount
+2026-08-07 10:13:29,637 | WARNING | TaxiFlow | Rejected 363 rows — pickup_not_before_dropoff
+2026-08-07 10:13:30,022 | WARNING | TaxiFlow | Rejected 31 rows — trip_too_long
+2026-08-07 10:13:30,382 | WARNING | TaxiFlow | Rejected 333 rows — zero_fare_zero_distance
+2026-08-07 10:13:30,737 | INFO | TaxiFlow | Validation complete — 3,635,239 valid, 89,650 rejected across 7 reasons
+2026-08-07 10:13:30,742 | INFO | TaxiFlow | Cleaning pipeline started on 3,635,239 rows
+2026-08-07 10:13:31,027 | INFO | TaxiFlow | Type casting complete — 6 columns transformed
+2026-08-07 10:13:31,294 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'passenger_count' with 1
+2026-08-07 10:13:31,301 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'RatecodeID' with 99
+2026-08-07 10:13:31,390 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'store_and_fwd_flag' with N
+2026-08-07 10:13:31,431 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'congestion_surcharge' with 0.0
+2026-08-07 10:13:31,446 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'Airport_fee' with 0.0
+2026-08-07 10:13:31,465 | INFO | TaxiFlow | Remapped 1,083,828 payment_type=0 to 5 (Unknown)
+2026-08-07 10:13:31,465 | INFO | TaxiFlow | Null handling complete — 6,502,968 total values filled
+2026-08-07 10:13:31,639 | INFO | TaxiFlow | Capped 14 values in 'tip_amount' above 200.0
+2026-08-07 10:13:31,665 | INFO | TaxiFlow | Capped 5 values in 'tolls_amount' above 100.0
+2026-08-07 10:13:31,715 | INFO | TaxiFlow | Outlier capping complete — 19 values adjusted
+2026-08-07 10:13:33,844 | INFO | TaxiFlow | Removed 1 duplicate rows
+2026-08-07 10:13:34,028 | INFO | TaxiFlow | Standardized 1 string columns
+2026-08-07 10:13:34,835 | INFO | TaxiFlow | Added derived columns: trip_duration_min, pickup_hour, pickup_day, pickup_date, is_weekend, speed_mph, tip_pct
+2026-08-07 10:13:34,856 | INFO | TaxiFlow | Cleaning pipeline finished — 3,635,238 rows ready
+2026-08-07 10:13:36,971 | INFO | TaxiFlow | Saved cleaned data to data/processed/clean_trips.parquet
+2026-08-07 10:13:37,303 | INFO | TaxiFlow | Database engine created: localhost:5432/taxiflow
+2026-08-07 10:13:37,373 | INFO | TaxiFlow | All tables created (if not already existing)
+2026-08-07 10:13:37,390 | INFO | TaxiFlow | Lookup tables seeded (vendors, payment_types, rate_codes)
+2026-08-07 10:13:37,491 | INFO | TaxiFlow | Seeded 0 locations from data/raw/taxi_zone_lookup.csv
+2026-08-07 10:13:37,491 | INFO | TaxiFlow | Seeding complete
+2026-08-07 10:13:39,877 | INFO | TaxiFlow | Truncated existing taxi_trips rows (rerun-safe)
+2026-08-07 10:13:59,993 | ERROR | TaxiFlow | COPY failed: object of type '_io.StringIO' has no len()
+2026-08-07 10:13:59,993 | WARNING | TaxiFlow | COPY unavailable (object of type '_io.StringIO' has no len()) — falling back to batched inserts
+2026-08-07 10:14:54,899 | INFO | TaxiFlow | Pipeline Started
+2026-08-07 10:14:54,899 | INFO | TaxiFlow | Reading parquet: data/raw/yellow_tripdata_2026-01.parquet
+2026-08-07 10:14:55,145 | INFO | TaxiFlow | Loaded 3,724,889 rows, 20 columns
+2026-08-07 10:14:55,148 | INFO | TaxiFlow | Schema check passed — all required columns present
+2026-08-07 10:14:55,281 | INFO | TaxiFlow | Starting validation on 3,724,889 rows
+2026-08-07 10:14:55,374 | WARNING | TaxiFlow | Rejected 48,722 rows — invalid_VendorID
+2026-08-07 10:14:56,508 | WARNING | TaxiFlow | Rejected 39,521 rows — invalid_fare_amount
+2026-08-07 10:14:56,855 | WARNING | TaxiFlow | Rejected 138 rows — invalid_trip_distance
+2026-08-07 10:14:57,189 | WARNING | TaxiFlow | Rejected 542 rows — invalid_total_amount
+2026-08-07 10:14:57,548 | WARNING | TaxiFlow | Rejected 363 rows — pickup_not_before_dropoff
+2026-08-07 10:14:57,928 | WARNING | TaxiFlow | Rejected 31 rows — trip_too_long
+2026-08-07 10:14:58,247 | WARNING | TaxiFlow | Rejected 333 rows — zero_fare_zero_distance
+2026-08-07 10:14:58,575 | INFO | TaxiFlow | Validation complete — 3,635,239 valid, 89,650 rejected across 7 reasons
+2026-08-07 10:14:58,579 | INFO | TaxiFlow | Cleaning pipeline started on 3,635,239 rows
+2026-08-07 10:14:58,838 | INFO | TaxiFlow | Type casting complete — 6 columns transformed
+2026-08-07 10:14:59,119 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'passenger_count' with 1
+2026-08-07 10:14:59,126 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'RatecodeID' with 99
+2026-08-07 10:14:59,207 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'store_and_fwd_flag' with N
+2026-08-07 10:14:59,247 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'congestion_surcharge' with 0.0
+2026-08-07 10:14:59,262 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'Airport_fee' with 0.0
+2026-08-07 10:14:59,278 | INFO | TaxiFlow | Remapped 1,083,828 payment_type=0 to 5 (Unknown)
+2026-08-07 10:14:59,278 | INFO | TaxiFlow | Null handling complete — 6,502,968 total values filled
+2026-08-07 10:14:59,453 | INFO | TaxiFlow | Capped 14 values in 'tip_amount' above 200.0
+2026-08-07 10:14:59,477 | INFO | TaxiFlow | Capped 5 values in 'tolls_amount' above 100.0
+2026-08-07 10:14:59,513 | INFO | TaxiFlow | Outlier capping complete — 19 values adjusted
+2026-08-07 10:15:01,712 | INFO | TaxiFlow | Removed 1 duplicate rows
+2026-08-07 10:15:01,898 | INFO | TaxiFlow | Standardized 1 string columns
+2026-08-07 10:15:02,726 | INFO | TaxiFlow | Added derived columns: trip_duration_min, pickup_hour, pickup_day, pickup_date, is_weekend, speed_mph, tip_pct
+2026-08-07 10:15:02,752 | INFO | TaxiFlow | Cleaning pipeline finished — 3,635,238 rows ready
+2026-08-07 10:15:04,920 | INFO | TaxiFlow | Saved cleaned data to data/processed/clean_trips.parquet
+2026-08-07 10:15:05,231 | INFO | TaxiFlow | Database engine created: localhost:5432/taxiflow
+2026-08-07 10:15:05,308 | INFO | TaxiFlow | All tables created (if not already existing)
+2026-08-07 10:15:05,328 | INFO | TaxiFlow | Lookup tables seeded (vendors, payment_types, rate_codes)
+2026-08-07 10:15:05,421 | INFO | TaxiFlow | Seeded 0 locations from data/raw/taxi_zone_lookup.csv
+2026-08-07 10:15:05,422 | INFO | TaxiFlow | Seeding complete
+2026-08-07 10:15:05,619 | INFO | TaxiFlow | Truncated existing taxi_trips rows (rerun-safe)
+2026-08-07 10:23:16,930 | INFO | TaxiFlow | Pipeline Started
+2026-08-07 10:23:16,930 | INFO | TaxiFlow | Reading parquet: data/raw/yellow_tripdata_2026-01.parquet
+2026-08-07 10:23:17,123 | INFO | TaxiFlow | Loaded 3,724,889 rows, 20 columns
+2026-08-07 10:23:17,123 | INFO | TaxiFlow | Schema check passed — all required columns present
+2026-08-07 10:23:17,234 | INFO | TaxiFlow | Starting validation on 3,724,889 rows
+2026-08-07 10:23:17,308 | WARNING | TaxiFlow | Rejected 48,722 rows — invalid_VendorID
+2026-08-07 10:23:18,383 | WARNING | TaxiFlow | Rejected 39,521 rows — invalid_fare_amount
+2026-08-07 10:23:18,731 | WARNING | TaxiFlow | Rejected 138 rows — invalid_trip_distance
+2026-08-07 10:23:19,074 | WARNING | TaxiFlow | Rejected 542 rows — invalid_total_amount
+2026-08-07 10:23:19,413 | WARNING | TaxiFlow | Rejected 363 rows — pickup_not_before_dropoff
+2026-08-07 10:23:19,803 | WARNING | TaxiFlow | Rejected 31 rows — trip_too_long
+2026-08-07 10:23:20,136 | WARNING | TaxiFlow | Rejected 333 rows — zero_fare_zero_distance
+2026-08-07 10:23:20,474 | INFO | TaxiFlow | Validation complete — 3,635,239 valid, 89,650 rejected across 7 reasons
+2026-08-07 10:23:20,478 | INFO | TaxiFlow | Cleaning pipeline started on 3,635,239 rows
+2026-08-07 10:23:20,735 | INFO | TaxiFlow | Type casting complete — 6 columns transformed
+2026-08-07 10:23:20,992 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'passenger_count' with 1
+2026-08-07 10:23:21,000 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'RatecodeID' with 99
+2026-08-07 10:23:21,083 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'store_and_fwd_flag' with N
+2026-08-07 10:23:21,126 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'congestion_surcharge' with 0.0
+2026-08-07 10:23:21,151 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'Airport_fee' with 0.0
+2026-08-07 10:23:21,168 | INFO | TaxiFlow | Remapped 1,083,828 payment_type=0 to 5 (Unknown)
+2026-08-07 10:23:21,168 | INFO | TaxiFlow | Null handling complete — 6,502,968 total values filled
+2026-08-07 10:23:21,341 | INFO | TaxiFlow | Capped 14 values in 'tip_amount' above 200.0
+2026-08-07 10:23:21,368 | INFO | TaxiFlow | Capped 5 values in 'tolls_amount' above 100.0
+2026-08-07 10:23:21,401 | INFO | TaxiFlow | Outlier capping complete — 19 values adjusted
+2026-08-07 10:23:23,496 | INFO | TaxiFlow | Removed 1 duplicate rows
+2026-08-07 10:23:23,663 | INFO | TaxiFlow | Standardized 1 string columns
+2026-08-07 10:23:24,451 | INFO | TaxiFlow | Added derived columns: trip_duration_min, pickup_hour, pickup_day, pickup_date, is_weekend, speed_mph, tip_pct
+2026-08-07 10:23:24,468 | INFO | TaxiFlow | Cleaning pipeline finished — 3,635,238 rows ready
+2026-08-07 10:23:26,509 | INFO | TaxiFlow | Saved cleaned data to data/processed/clean_trips.parquet
+2026-08-07 10:23:26,875 | INFO | TaxiFlow | Database engine created: localhost:5432/taxiflow
+2026-08-07 10:23:26,937 | INFO | TaxiFlow | All tables created (if not already existing)
+2026-08-07 10:23:26,961 | INFO | TaxiFlow | Lookup tables seeded (vendors, payment_types, rate_codes)
+2026-08-07 10:23:27,064 | INFO | TaxiFlow | Seeded 0 locations from data/raw/taxi_zone_lookup.csv
+2026-08-07 10:23:27,064 | INFO | TaxiFlow | Seeding complete
+2026-08-07 10:23:27,630 | INFO | TaxiFlow | Truncated existing taxi_trips rows (rerun-safe)
+2026-08-07 10:26:30,065 | INFO | TaxiFlow | Pipeline Started
+2026-08-07 10:26:30,065 | INFO | TaxiFlow | Reading parquet: data/raw/yellow_tripdata_2026-01.parquet
+2026-08-07 10:26:30,265 | INFO | TaxiFlow | Loaded 3,724,889 rows, 20 columns
+2026-08-07 10:26:30,265 | INFO | TaxiFlow | Schema check passed — all required columns present
+2026-08-07 10:26:30,349 | INFO | TaxiFlow | Starting validation on 3,724,889 rows
+2026-08-07 10:26:30,424 | WARNING | TaxiFlow | Rejected 48,722 rows — invalid_VendorID
+2026-08-07 10:26:31,488 | WARNING | TaxiFlow | Rejected 39,521 rows — invalid_fare_amount
+2026-08-07 10:26:31,819 | WARNING | TaxiFlow | Rejected 138 rows — invalid_trip_distance
+2026-08-07 10:26:32,139 | WARNING | TaxiFlow | Rejected 542 rows — invalid_total_amount
+2026-08-07 10:26:32,496 | WARNING | TaxiFlow | Rejected 363 rows — pickup_not_before_dropoff
+2026-08-07 10:26:32,868 | WARNING | TaxiFlow | Rejected 31 rows — trip_too_long
+2026-08-07 10:26:33,211 | WARNING | TaxiFlow | Rejected 333 rows — zero_fare_zero_distance
+2026-08-07 10:26:33,545 | INFO | TaxiFlow | Validation complete — 3,635,239 valid, 89,650 rejected across 7 reasons
+2026-08-07 10:26:33,549 | INFO | TaxiFlow | Cleaning pipeline started on 3,635,239 rows
+2026-08-07 10:26:33,826 | INFO | TaxiFlow | Type casting complete — 6 columns transformed
+2026-08-07 10:26:34,100 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'passenger_count' with 1
+2026-08-07 10:26:34,107 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'RatecodeID' with 99
+2026-08-07 10:26:34,181 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'store_and_fwd_flag' with N
+2026-08-07 10:26:34,222 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'congestion_surcharge' with 0.0
+2026-08-07 10:26:34,237 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'Airport_fee' with 0.0
+2026-08-07 10:26:34,252 | INFO | TaxiFlow | Remapped 1,083,828 payment_type=0 to 5 (Unknown)
+2026-08-07 10:26:34,253 | INFO | TaxiFlow | Null handling complete — 6,502,968 total values filled
+2026-08-07 10:26:34,411 | INFO | TaxiFlow | Capped 14 values in 'tip_amount' above 200.0
+2026-08-07 10:26:34,437 | INFO | TaxiFlow | Capped 5 values in 'tolls_amount' above 100.0
+2026-08-07 10:26:34,467 | INFO | TaxiFlow | Outlier capping complete — 19 values adjusted
+2026-08-07 10:26:36,537 | INFO | TaxiFlow | Removed 1 duplicate rows
+2026-08-07 10:26:36,706 | INFO | TaxiFlow | Standardized 1 string columns
+2026-08-07 10:26:37,461 | INFO | TaxiFlow | Added derived columns: trip_duration_min, pickup_hour, pickup_day, pickup_date, is_weekend, speed_mph, tip_pct
+2026-08-07 10:26:37,480 | INFO | TaxiFlow | Cleaning pipeline finished — 3,635,238 rows ready
+2026-08-07 10:26:39,526 | INFO | TaxiFlow | Saved cleaned data to data/processed/clean_trips.parquet
+2026-08-07 10:26:39,836 | INFO | TaxiFlow | Database engine created: localhost:5432/taxiflow
+2026-08-07 10:26:39,896 | INFO | TaxiFlow | All tables created (if not already existing)
+2026-08-07 10:26:39,917 | INFO | TaxiFlow | Lookup tables seeded (vendors, payment_types, rate_codes)
+2026-08-07 10:26:40,033 | INFO | TaxiFlow | Seeded 0 locations from data/raw/taxi_zone_lookup.csv
+2026-08-07 10:26:40,033 | INFO | TaxiFlow | Seeding complete
+2026-08-07 10:26:40,628 | INFO | TaxiFlow | Truncated existing taxi_trips rows (rerun-safe)
+2026-08-07 10:30:43,144 | INFO | TaxiFlow | Pipeline Started
+2026-08-07 10:30:43,144 | INFO | TaxiFlow | Reading parquet: data/raw/yellow_tripdata_2026-01.parquet
+2026-08-07 10:30:43,343 | INFO | TaxiFlow | Loaded 3,724,889 rows, 20 columns
+2026-08-07 10:30:43,343 | INFO | TaxiFlow | Schema check passed — all required columns present
+2026-08-07 10:30:43,429 | INFO | TaxiFlow | Starting validation on 3,724,889 rows
+2026-08-07 10:30:43,489 | WARNING | TaxiFlow | Rejected 48,722 rows — invalid_VendorID
+2026-08-07 10:30:44,512 | WARNING | TaxiFlow | Rejected 39,521 rows — invalid_fare_amount
+2026-08-07 10:30:44,857 | WARNING | TaxiFlow | Rejected 138 rows — invalid_trip_distance
+2026-08-07 10:30:45,186 | WARNING | TaxiFlow | Rejected 542 rows — invalid_total_amount
+2026-08-07 10:30:45,537 | WARNING | TaxiFlow | Rejected 363 rows — pickup_not_before_dropoff
+2026-08-07 10:30:45,896 | WARNING | TaxiFlow | Rejected 31 rows — trip_too_long
+2026-08-07 10:30:46,231 | WARNING | TaxiFlow | Rejected 333 rows — zero_fare_zero_distance
+2026-08-07 10:30:46,592 | INFO | TaxiFlow | Validation complete — 3,635,239 valid, 89,650 rejected across 7 reasons
+2026-08-07 10:30:46,596 | INFO | TaxiFlow | Cleaning pipeline started on 3,635,239 rows
+2026-08-07 10:30:46,877 | INFO | TaxiFlow | Type casting complete — 6 columns transformed
+2026-08-07 10:30:47,144 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'passenger_count' with 1
+2026-08-07 10:30:47,151 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'RatecodeID' with 99
+2026-08-07 10:30:47,228 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'store_and_fwd_flag' with N
+2026-08-07 10:30:47,264 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'congestion_surcharge' with 0.0
+2026-08-07 10:30:47,279 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'Airport_fee' with 0.0
+2026-08-07 10:30:47,294 | INFO | TaxiFlow | Remapped 1,083,828 payment_type=0 to 5 (Unknown)
+2026-08-07 10:30:47,294 | INFO | TaxiFlow | Null handling complete — 6,502,968 total values filled
+2026-08-07 10:30:47,471 | INFO | TaxiFlow | Capped 14 values in 'tip_amount' above 200.0
+2026-08-07 10:30:47,504 | INFO | TaxiFlow | Capped 5 values in 'tolls_amount' above 100.0
+2026-08-07 10:30:47,539 | INFO | TaxiFlow | Outlier capping complete — 19 values adjusted
+2026-08-07 10:30:49,552 | INFO | TaxiFlow | Removed 1 duplicate rows
+2026-08-07 10:30:49,707 | INFO | TaxiFlow | Standardized 1 string columns
+2026-08-07 10:30:50,466 | INFO | TaxiFlow | Added derived columns: trip_duration_min, pickup_hour, pickup_day, pickup_date, is_weekend, speed_mph, tip_pct
+2026-08-07 10:30:50,487 | INFO | TaxiFlow | Cleaning pipeline finished — 3,635,238 rows ready
+2026-08-07 10:30:52,618 | INFO | TaxiFlow | Saved cleaned data to data/processed/clean_trips.parquet
+2026-08-07 10:30:52,943 | INFO | TaxiFlow | Database engine created: localhost:5432/taxiflow
+2026-08-07 10:30:53,002 | INFO | TaxiFlow | All tables created (if not already existing)
+2026-08-07 10:30:53,024 | INFO | TaxiFlow | Lookup tables seeded (vendors, payment_types, rate_codes)
+2026-08-07 10:30:53,117 | INFO | TaxiFlow | Seeded 0 locations from data/raw/taxi_zone_lookup.csv
+2026-08-07 10:30:53,117 | INFO | TaxiFlow | Seeding complete
+2026-08-07 10:30:54,474 | INFO | TaxiFlow | Truncated existing taxi_trips rows (rerun-safe)
+2026-08-07 10:40:08,877 | INFO | TaxiFlow | Pipeline Started
+2026-08-07 10:40:08,878 | INFO | TaxiFlow | Reading parquet: data/raw/yellow_tripdata_2026-01.parquet
+2026-08-07 10:40:09,080 | INFO | TaxiFlow | Loaded 3,724,889 rows, 20 columns
+2026-08-07 10:40:09,080 | INFO | TaxiFlow | Schema check passed — all required columns present
+2026-08-07 10:40:09,207 | INFO | TaxiFlow | Starting validation on 3,724,889 rows
+2026-08-07 10:40:09,291 | WARNING | TaxiFlow | Rejected 48,722 rows — invalid_VendorID
+2026-08-07 10:40:10,369 | WARNING | TaxiFlow | Rejected 39,521 rows — invalid_fare_amount
+2026-08-07 10:40:10,719 | WARNING | TaxiFlow | Rejected 138 rows — invalid_trip_distance
+2026-08-07 10:40:11,057 | WARNING | TaxiFlow | Rejected 542 rows — invalid_total_amount
+2026-08-07 10:40:11,400 | WARNING | TaxiFlow | Rejected 363 rows — pickup_not_before_dropoff
+2026-08-07 10:40:11,792 | WARNING | TaxiFlow | Rejected 31 rows — trip_too_long
+2026-08-07 10:40:12,104 | WARNING | TaxiFlow | Rejected 333 rows — zero_fare_zero_distance
+2026-08-07 10:40:12,440 | INFO | TaxiFlow | Validation complete — 3,635,239 valid, 89,650 rejected across 7 reasons
+2026-08-07 10:40:12,444 | INFO | TaxiFlow | Cleaning pipeline started on 3,635,239 rows
+2026-08-07 10:40:12,718 | INFO | TaxiFlow | Type casting complete — 6 columns transformed
+2026-08-07 10:40:13,012 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'passenger_count' with 1
+2026-08-07 10:40:13,020 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'RatecodeID' with 99
+2026-08-07 10:40:13,093 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'store_and_fwd_flag' with N
+2026-08-07 10:40:13,133 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'congestion_surcharge' with 0.0
+2026-08-07 10:40:13,148 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'Airport_fee' with 0.0
+2026-08-07 10:40:13,165 | INFO | TaxiFlow | Remapped 1,083,828 payment_type=0 to 5 (Unknown)
+2026-08-07 10:40:13,165 | INFO | TaxiFlow | Null handling complete — 6,502,968 total values filled
+2026-08-07 10:40:13,342 | INFO | TaxiFlow | Capped 14 values in 'tip_amount' above 200.0
+2026-08-07 10:40:13,371 | INFO | TaxiFlow | Capped 5 values in 'tolls_amount' above 100.0
+2026-08-07 10:40:13,410 | INFO | TaxiFlow | Outlier capping complete — 19 values adjusted
+2026-08-07 10:40:16,277 | INFO | TaxiFlow | Removed 1 duplicate rows
+2026-08-07 10:40:16,472 | INFO | TaxiFlow | Standardized 1 string columns
+2026-08-07 10:40:17,445 | INFO | TaxiFlow | Added derived columns: trip_duration_min, pickup_hour, pickup_day, pickup_date, is_weekend, speed_mph, tip_pct
+2026-08-07 10:40:17,467 | INFO | TaxiFlow | Cleaning pipeline finished — 3,635,238 rows ready
+2026-08-07 10:40:19,661 | INFO | TaxiFlow | Saved cleaned data to data/processed/clean_trips.parquet
+2026-08-07 10:40:19,997 | INFO | TaxiFlow | Database engine created: localhost:5432/taxiflow
+2026-08-07 10:40:20,060 | INFO | TaxiFlow | All tables created (if not already existing)
+2026-08-07 10:40:20,084 | INFO | TaxiFlow | Lookup tables seeded (vendors, payment_types, rate_codes)
+2026-08-07 10:40:20,180 | INFO | TaxiFlow | Seeded 0 locations from data/raw/taxi_zone_lookup.csv
+2026-08-07 10:40:20,180 | INFO | TaxiFlow | Seeding complete
+2026-08-07 10:45:44,699 | INFO | TaxiFlow | Pipeline Started
+2026-08-07 10:45:44,699 | INFO | TaxiFlow | Reading parquet: data/raw/yellow_tripdata_2026-01.parquet
+2026-08-07 10:45:44,910 | INFO | TaxiFlow | Loaded 3,724,889 rows, 20 columns
+2026-08-07 10:45:44,911 | INFO | TaxiFlow | Schema check passed — all required columns present
+2026-08-07 10:45:45,038 | INFO | TaxiFlow | Starting validation on 3,724,889 rows
+2026-08-07 10:45:45,129 | WARNING | TaxiFlow | Rejected 48,722 rows — invalid_VendorID
+2026-08-07 10:45:46,182 | WARNING | TaxiFlow | Rejected 39,521 rows — invalid_fare_amount
+2026-08-07 10:45:46,574 | WARNING | TaxiFlow | Rejected 138 rows — invalid_trip_distance
+2026-08-07 10:45:46,928 | WARNING | TaxiFlow | Rejected 542 rows — invalid_total_amount
+2026-08-07 10:45:47,262 | WARNING | TaxiFlow | Rejected 363 rows — pickup_not_before_dropoff
+2026-08-07 10:45:47,615 | WARNING | TaxiFlow | Rejected 31 rows — trip_too_long
+2026-08-07 10:45:47,947 | WARNING | TaxiFlow | Rejected 333 rows — zero_fare_zero_distance
+2026-08-07 10:45:48,272 | INFO | TaxiFlow | Validation complete — 3,635,239 valid, 89,650 rejected across 7 reasons
+2026-08-07 10:45:48,276 | INFO | TaxiFlow | Cleaning pipeline started on 3,635,239 rows
+2026-08-07 10:45:48,534 | INFO | TaxiFlow | Type casting complete — 6 columns transformed
+2026-08-07 10:45:48,818 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'passenger_count' with 1
+2026-08-07 10:45:48,824 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'RatecodeID' with 99
+2026-08-07 10:45:48,905 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'store_and_fwd_flag' with N
+2026-08-07 10:45:48,944 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'congestion_surcharge' with 0.0
+2026-08-07 10:45:48,961 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'Airport_fee' with 0.0
+2026-08-07 10:45:48,976 | INFO | TaxiFlow | Remapped 1,083,828 payment_type=0 to 5 (Unknown)
+2026-08-07 10:45:48,976 | INFO | TaxiFlow | Null handling complete — 6,502,968 total values filled
+2026-08-07 10:45:49,149 | INFO | TaxiFlow | Capped 14 values in 'tip_amount' above 200.0
+2026-08-07 10:45:49,176 | INFO | TaxiFlow | Capped 5 values in 'tolls_amount' above 100.0
+2026-08-07 10:45:49,209 | INFO | TaxiFlow | Outlier capping complete — 19 values adjusted
+2026-08-07 10:45:51,451 | INFO | TaxiFlow | Removed 1 duplicate rows
+2026-08-07 10:45:51,654 | INFO | TaxiFlow | Standardized 1 string columns
+2026-08-07 10:45:52,396 | INFO | TaxiFlow | Added derived columns: trip_duration_min, pickup_hour, pickup_day, pickup_date, is_weekend, speed_mph, tip_pct
+2026-08-07 10:45:52,424 | INFO | TaxiFlow | Cleaning pipeline finished — 3,635,238 rows ready
+2026-08-07 10:45:54,514 | INFO | TaxiFlow | Saved cleaned data to data/processed/clean_trips.parquet
+2026-08-07 10:45:54,848 | INFO | TaxiFlow | Database engine created: localhost:5432/taxiflow
+2026-08-07 10:45:54,910 | INFO | TaxiFlow | All tables created (if not already existing)
+2026-08-07 10:45:54,935 | INFO | TaxiFlow | Lookup tables seeded (vendors, payment_types, rate_codes)
+2026-08-07 10:45:55,034 | INFO | TaxiFlow | Seeded 0 locations from data/raw/taxi_zone_lookup.csv
+2026-08-07 10:45:55,034 | INFO | TaxiFlow | Seeding complete
+2026-08-07 10:50:21,988 | INFO | TaxiFlow | Pipeline Started
+2026-08-07 10:50:21,988 | INFO | TaxiFlow | Reading parquet: data/raw/yellow_tripdata_2026-01.parquet
+2026-08-07 10:50:22,196 | INFO | TaxiFlow | Loaded 3,724,889 rows, 20 columns
+2026-08-07 10:50:22,196 | INFO | TaxiFlow | Schema check passed — all required columns present
+2026-08-07 10:50:22,296 | INFO | TaxiFlow | Starting validation on 3,724,889 rows
+2026-08-07 10:50:22,358 | WARNING | TaxiFlow | Rejected 48,722 rows — invalid_VendorID
+2026-08-07 10:50:23,412 | WARNING | TaxiFlow | Rejected 39,521 rows — invalid_fare_amount
+2026-08-07 10:50:23,772 | WARNING | TaxiFlow | Rejected 138 rows — invalid_trip_distance
+2026-08-07 10:50:24,127 | WARNING | TaxiFlow | Rejected 542 rows — invalid_total_amount
+2026-08-07 10:50:24,471 | WARNING | TaxiFlow | Rejected 363 rows — pickup_not_before_dropoff
+2026-08-07 10:50:24,841 | WARNING | TaxiFlow | Rejected 31 rows — trip_too_long
+2026-08-07 10:50:25,191 | WARNING | TaxiFlow | Rejected 333 rows — zero_fare_zero_distance
+2026-08-07 10:50:25,545 | INFO | TaxiFlow | Validation complete — 3,635,239 valid, 89,650 rejected across 7 reasons
+2026-08-07 10:50:25,551 | INFO | TaxiFlow | Cleaning pipeline started on 3,635,239 rows
+2026-08-07 10:50:25,853 | INFO | TaxiFlow | Type casting complete — 6 columns transformed
+2026-08-07 10:50:26,150 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'passenger_count' with 1
+2026-08-07 10:50:26,158 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'RatecodeID' with 99
+2026-08-07 10:50:26,238 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'store_and_fwd_flag' with N
+2026-08-07 10:50:26,281 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'congestion_surcharge' with 0.0
+2026-08-07 10:50:26,299 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'Airport_fee' with 0.0
+2026-08-07 10:50:26,318 | INFO | TaxiFlow | Remapped 1,083,828 payment_type=0 to 5 (Unknown)
+2026-08-07 10:50:26,318 | INFO | TaxiFlow | Null handling complete — 6,502,968 total values filled
+2026-08-07 10:50:26,509 | INFO | TaxiFlow | Capped 14 values in 'tip_amount' above 200.0
+2026-08-07 10:50:26,535 | INFO | TaxiFlow | Capped 5 values in 'tolls_amount' above 100.0
+2026-08-07 10:50:26,583 | INFO | TaxiFlow | Outlier capping complete — 19 values adjusted
+2026-08-07 10:50:28,743 | INFO | TaxiFlow | Removed 1 duplicate rows
+2026-08-07 10:50:28,920 | INFO | TaxiFlow | Standardized 1 string columns
+2026-08-07 10:50:29,684 | INFO | TaxiFlow | Added derived columns: trip_duration_min, pickup_hour, pickup_day, pickup_date, is_weekend, speed_mph, tip_pct
+2026-08-07 10:50:29,701 | INFO | TaxiFlow | Cleaning pipeline finished — 3,635,238 rows ready
+2026-08-07 10:50:31,764 | INFO | TaxiFlow | Saved cleaned data to data/processed/clean_trips.parquet
+2026-08-07 10:50:32,108 | INFO | TaxiFlow | Database engine created: localhost:5432/taxiflow
+2026-08-07 10:50:32,175 | INFO | TaxiFlow | All tables created (if not already existing)
+2026-08-07 10:50:32,192 | INFO | TaxiFlow | Lookup tables seeded (vendors, payment_types, rate_codes)
+2026-08-07 10:50:32,294 | INFO | TaxiFlow | Seeded 0 locations from data/raw/taxi_zone_lookup.csv
+2026-08-07 10:50:32,294 | INFO | TaxiFlow | Seeding complete
+2026-08-07 10:55:18,912 | INFO | TaxiFlow | Pipeline Started
+2026-08-07 10:55:18,912 | INFO | TaxiFlow | Reading parquet: data/raw/yellow_tripdata_2026-01.parquet
+2026-08-07 10:55:19,127 | INFO | TaxiFlow | Loaded 3,724,889 rows, 20 columns
+2026-08-07 10:55:19,128 | INFO | TaxiFlow | Schema check passed — all required columns present
+2026-08-07 10:55:19,213 | INFO | TaxiFlow | Starting validation on 3,724,889 rows
+2026-08-07 10:55:19,282 | WARNING | TaxiFlow | Rejected 48,722 rows — invalid_VendorID
+2026-08-07 10:55:20,338 | WARNING | TaxiFlow | Rejected 39,521 rows — invalid_fare_amount
+2026-08-07 10:55:20,684 | WARNING | TaxiFlow | Rejected 138 rows — invalid_trip_distance
+2026-08-07 10:55:21,027 | WARNING | TaxiFlow | Rejected 542 rows — invalid_total_amount
+2026-08-07 10:55:21,350 | WARNING | TaxiFlow | Rejected 363 rows — pickup_not_before_dropoff
+2026-08-07 10:55:21,754 | WARNING | TaxiFlow | Rejected 31 rows — trip_too_long
+2026-08-07 10:55:22,082 | WARNING | TaxiFlow | Rejected 333 rows — zero_fare_zero_distance
+2026-08-07 10:55:22,431 | INFO | TaxiFlow | Validation complete — 3,635,239 valid, 89,650 rejected across 7 reasons
+2026-08-07 10:55:22,435 | INFO | TaxiFlow | Cleaning pipeline started on 3,635,239 rows
+2026-08-07 10:55:22,697 | INFO | TaxiFlow | Type casting complete — 6 columns transformed
+2026-08-07 10:55:22,952 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'passenger_count' with 1
+2026-08-07 10:55:22,959 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'RatecodeID' with 99
+2026-08-07 10:55:23,043 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'store_and_fwd_flag' with N
+2026-08-07 10:55:23,080 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'congestion_surcharge' with 0.0
+2026-08-07 10:55:23,095 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'Airport_fee' with 0.0
+2026-08-07 10:55:23,113 | INFO | TaxiFlow | Remapped 1,083,828 payment_type=0 to 5 (Unknown)
+2026-08-07 10:55:23,114 | INFO | TaxiFlow | Null handling complete — 6,502,968 total values filled
+2026-08-07 10:55:23,277 | INFO | TaxiFlow | Capped 14 values in 'tip_amount' above 200.0
+2026-08-07 10:55:23,304 | INFO | TaxiFlow | Capped 5 values in 'tolls_amount' above 100.0
+2026-08-07 10:55:23,340 | INFO | TaxiFlow | Outlier capping complete — 19 values adjusted
+2026-08-07 10:55:26,115 | INFO | TaxiFlow | Removed 1 duplicate rows
+2026-08-07 10:55:26,326 | INFO | TaxiFlow | Standardized 1 string columns
+2026-08-07 10:55:27,211 | INFO | TaxiFlow | Added derived columns: trip_duration_min, pickup_hour, pickup_day, pickup_date, is_weekend, speed_mph, tip_pct
+2026-08-07 10:55:27,230 | INFO | TaxiFlow | Cleaning pipeline finished — 3,635,238 rows ready
+2026-08-07 10:55:29,389 | INFO | TaxiFlow | Saved cleaned data to data/processed/clean_trips.parquet
+2026-08-07 10:55:29,711 | INFO | TaxiFlow | Database engine created: localhost:5432/taxiflow
+2026-08-07 10:55:29,773 | INFO | TaxiFlow | All tables created (if not already existing)
+2026-08-07 10:55:29,800 | INFO | TaxiFlow | Lookup tables seeded (vendors, payment_types, rate_codes)
+2026-08-07 10:55:29,902 | INFO | TaxiFlow | Seeded 0 locations from data/raw/taxi_zone_lookup.csv
+2026-08-07 10:55:29,902 | INFO | TaxiFlow | Seeding complete
+2026-08-07 11:08:29,314 | INFO | TaxiFlow | Bulk load complete — 3,635,238 rows in 774.28s (4,695 rows/sec)
+2026-08-07 11:08:30,846 | INFO | TaxiFlow | Database load complete: 3,635,238 trips
+2026-08-07 11:08:30,856 | INFO | TaxiFlow | Execution Time: 791.94 seconds
+2026-08-07 11:08:30,856 | INFO | TaxiFlow | Pipeline Finished Successfully
+2026-08-07 13:14:08,813 | INFO | TaxiFlow | Pipeline Started
+2026-08-07 13:14:08,814 | INFO | TaxiFlow | Reading parquet: data/raw/yellow_tripdata_2026-01.parquet
+2026-08-07 13:14:09,941 | INFO | TaxiFlow | Loaded 3,724,889 rows, 20 columns
+2026-08-07 13:14:09,944 | INFO | TaxiFlow | Schema check passed — all required columns present
+2026-08-07 13:14:10,106 | INFO | TaxiFlow | Starting validation on 3,724,889 rows
+2026-08-07 13:14:10,188 | WARNING | TaxiFlow | Rejected 48,722 rows — invalid_VendorID
+2026-08-07 13:14:11,534 | WARNING | TaxiFlow | Rejected 39,521 rows — invalid_fare_amount
+2026-08-07 13:14:12,040 | WARNING | TaxiFlow | Rejected 138 rows — invalid_trip_distance
+2026-08-07 13:14:12,659 | WARNING | TaxiFlow | Rejected 542 rows — invalid_total_amount
+2026-08-07 13:14:13,337 | WARNING | TaxiFlow | Rejected 363 rows — pickup_not_before_dropoff
+2026-08-07 13:14:14,105 | WARNING | TaxiFlow | Rejected 31 rows — trip_too_long
+2026-08-07 13:14:14,599 | WARNING | TaxiFlow | Rejected 333 rows — zero_fare_zero_distance
+2026-08-07 13:14:15,118 | INFO | TaxiFlow | Validation complete — 3,635,239 valid, 89,650 rejected across 7 reasons
+2026-08-07 13:14:15,122 | INFO | TaxiFlow | Cleaning pipeline started on 3,635,239 rows
+2026-08-07 13:14:15,550 | INFO | TaxiFlow | Type casting complete — 6 columns transformed
+2026-08-07 13:14:16,075 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'passenger_count' with 1
+2026-08-07 13:14:16,083 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'RatecodeID' with 99
+2026-08-07 13:14:16,199 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'store_and_fwd_flag' with N
+2026-08-07 13:14:16,283 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'congestion_surcharge' with 0.0
+2026-08-07 13:14:16,313 | INFO | TaxiFlow | Filled 1,083,828 nulls in 'Airport_fee' with 0.0
+2026-08-07 13:14:16,342 | INFO | TaxiFlow | Remapped 1,083,828 payment_type=0 to 5 (Unknown)
+2026-08-07 13:14:16,343 | INFO | TaxiFlow | Null handling complete — 6,502,968 total values filled
+2026-08-07 13:14:16,564 | INFO | TaxiFlow | Capped 14 values in 'tip_amount' above 200.0
+2026-08-07 13:14:16,592 | INFO | TaxiFlow | Capped 5 values in 'tolls_amount' above 100.0
+2026-08-07 13:14:16,666 | INFO | TaxiFlow | Outlier capping complete — 19 values adjusted
+2026-08-07 13:14:19,143 | INFO | TaxiFlow | Removed 1 duplicate rows
+2026-08-07 13:14:19,355 | INFO | TaxiFlow | Standardized 1 string columns
+2026-08-07 13:14:20,216 | INFO | TaxiFlow | Added derived columns: trip_duration_min, pickup_hour, pickup_day, pickup_date, is_weekend, speed_mph, tip_pct
+2026-08-07 13:14:20,234 | INFO | TaxiFlow | Cleaning pipeline finished — 3,635,238 rows ready
+2026-08-07 13:14:22,376 | INFO | TaxiFlow | Saved cleaned data to data/processed/clean_trips.parquet
+2026-08-07 13:14:23,188 | INFO | TaxiFlow | Database engine created: localhost:5432/taxiflow
+2026-08-07 13:14:23,313 | INFO | TaxiFlow | All tables created (if not already existing)
+2026-08-07 13:14:23,387 | INFO | TaxiFlow | Lookup tables seeded (vendors, payment_types, rate_codes)
+2026-08-07 13:14:23,933 | INFO | TaxiFlow | Seeded 0 locations from data/raw/taxi_zone_lookup.csv
+2026-08-07 13:14:23,933 | INFO | TaxiFlow | Seeding complete
+2026-08-07 13:14:37,074 | INFO | TaxiFlow | Truncated existing taxi_trips rows (rerun-safe)
+2026-08-07 13:29:14,564 | INFO | TaxiFlow | Bulk load complete — 3,635,238 rows in 877.15s (4,144 rows/sec)
+2026-08-07 13:29:14,646 | INFO | TaxiFlow | Database load complete: 3,635,238 trips
+2026-08-07 13:29:14,648 | INFO | TaxiFlow | Execution Time: 905.84 seconds
+2026-08-07 13:29:14,648 | INFO | TaxiFlow | Pipeline Finished Successfully
+2026-08-07 20:39:29,295 | INFO | TaxiFlow | Database engine created: localhost:5432/taxiflow
+2026-08-07 20:39:29,298 | INFO | TaxiFlow | Running 7 analytics query/pair against PostgreSQL…
+2026-08-07 20:39:36,581 | INFO | TaxiFlow | 01_daily_trips: 33 rows in 7.27s → reports\analytics\01_daily_trips.csv
+2026-08-07 20:39:55,480 | INFO | TaxiFlow | 02_hourly_demand: 48 rows in 18.90s → reports\analytics\02_hourly_demand.csv
+2026-08-07 20:40:12,731 | INFO | TaxiFlow | 03_zone_summary: 100 rows in 17.24s → reports\analytics\03_zone_summary.csv
+2026-08-07 20:40:15,307 | INFO | TaxiFlow | 04_vendor_comparison: 2 rows in 2.57s → reports\analytics\04_vendor_comparison.csv
+2026-08-07 20:40:16,941 | INFO | TaxiFlow | 05_payment_mix: 5 rows in 1.63s → reports\analytics\05_payment_mix.csv
+2026-08-07 20:40:26,758 | INFO | TaxiFlow | 06_tip_behavior: 120 rows in 9.81s → reports\analytics\06_tip_behavior.csv
+2026-08-07 20:40:35,925 | INFO | TaxiFlow | 07_speed_analysis: 24 rows in 9.16s → reports\analytics\07_speed_analysis.csv
+2026-08-07 20:40:35,927 | INFO | TaxiFlow | Analytics complete — 7/7 ok in 66.63s → reports\analytics\analytics_summary.json

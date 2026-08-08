@@ -1,6 +1,16 @@
 {
     "total_records": 3724889,
-    "clean_records": 3685426,
-    "rejected_records": 39463,
-    "success_rate": 98.94
+    "clean_records": 3635238,
+    "rejected_records": 89650,
+    "success_rate": 97.59,
+    "rows_loaded": 3635238,
+    "rejection_reasons": {
+        "invalid_VendorID": 48722,
+        "invalid_fare_amount": 39521,
+        "invalid_total_amount": 542,
+        "pickup_not_before_dropoff": 363,
+        "zero_fare_zero_distance": 333,
+        "invalid_trip_distance": 138,
+        "trip_too_long": 31
+    }
 }

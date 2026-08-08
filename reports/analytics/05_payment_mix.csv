@@ -1,0 +1,6 @@
+payment_type_id,payment_name,trips,share_pct,total_fare
+1,Credit card,2210247,60.8,43362349.25
+5,Unknown,1083828,29.81,27593398.78
+2,Cash,299466,8.24,5822237.62
+4,Dispute,30074,0.83,689622.32
+3,No charge,11623,0.32,199635.46

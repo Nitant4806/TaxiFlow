@@ -1,0 +1,164 @@
+"""Load cleaned taxi trip data into PostgreSQL.
+
+Strategy: SQLAlchemy Core bulk INSERT (executemany, multi-VALUES collapse
+via psycopg3's extended protocol). A single transaction wraps all batches
+so the load is atomic and rerun-safe.
+
+Column names are mapped from the raw parquet schema to the ORM model.
+"""
+
+import time
+
+import pandas as pd
+
+from src.database.models import TaxiTrip
+from src.utils.logger import logger
+
+# Raw parquet column → database column (ORM model field names)
+COLUMN_MAP = {
+    "VendorID": "vendor_id",
+    "tpep_pickup_datetime": "pickup_datetime",
+    "tpep_dropoff_datetime": "dropoff_datetime",
+    "passenger_count": "passenger_count",
+    "trip_distance": "trip_distance",
+    "RatecodeID": "rate_code_id",
+    "PULocationID": "pickup_location_id",
+    "DOLocationID": "dropoff_location_id",
+    "payment_type": "payment_type_id",
+    "fare_amount": "fare_amount",
+    "extra": "extra",
+    "mta_tax": "mta_tax",
+    "tip_amount": "tip_amount",
+    "tolls_amount": "tolls_amount",
+    "improvement_surcharge": "improvement_surcharge",
+    "total_amount": "total_amount",
+    "congestion_surcharge": "congestion_surcharge",
+    "Airport_fee": "airport_fee",
+    "cbd_congestion_fee": "cbd_congestion_fee",
+    "raw_row_hash": "raw_row_hash",
+}
+
+# Database column order (must match the taxi_trips table definition)
+DB_COLUMNS = [
+    "vendor_id",
+    "pickup_datetime",
+    "dropoff_datetime",
+    "passenger_count",
+    "trip_distance",
+    "rate_code_id",
+    "pickup_location_id",
+    "dropoff_location_id",
+    "payment_type_id",
+    "fare_amount",
+    "extra",
+    "mta_tax",
+    "tip_amount",
+    "tolls_amount",
+    "improvement_surcharge",
+    "total_amount",
+    "congestion_surcharge",
+    "airport_fee",
+    "cbd_congestion_fee",
+    "raw_row_hash",
+]
+
+FLOAT_FIELDS = {
+    "trip_distance", "fare_amount", "extra", "mta_tax", "tip_amount",
+    "tolls_amount", "improvement_surcharge", "total_amount",
+    "congestion_surcharge", "airport_fee", "cbd_congestion_fee",
+}
+
+INT_FIELDS = {
+    "vendor_id", "passenger_count", "rate_code_id",
+    "pickup_location_id", "dropoff_location_id", "payment_type_id",
+}
+
+
+def _prepare_records(df: pd.DataFrame) -> pd.DataFrame:
+    """Map raw columns to ORM names and coerce types for clean inserts."""
+    rename = {raw: model for raw, model in COLUMN_MAP.items() if raw in df.columns}
+    mapped = df[list(rename.keys())].rename(columns=rename)
+    mapped = mapped[[c for c in DB_COLUMNS if c in mapped.columns]]
+
+    for col in INT_FIELDS:
+        if col in mapped.columns:
+            mapped[col] = (
+                pd.to_numeric(mapped[col], errors="coerce").fillna(0).astype("int64")
+            )
+
+    for col in FLOAT_FIELDS:
+        if col in mapped.columns:
+            mapped[col] = (
+                pd.to_numeric(mapped[col], errors="coerce").fillna(0.0).astype("float64")
+            )
+
+    for col in ["pickup_datetime", "dropoff_datetime"]:
+        if col in mapped.columns:
+            mapped[col] = pd.to_datetime(mapped[col], errors="coerce")
+
+    # Return DB-columns that are actually present (raw_row_hash is optional)
+    present = [c for c in DB_COLUMNS if c in mapped.columns]
+    return mapped[present]
+
+
+def load_trips(
+    df: pd.DataFrame,
+    session,
+    batch_size: int = 25_000,
+    truncate_first: bool = True,
+) -> int:
+    """Bulk-load cleaned trips into PostgreSQL via SQLAlchemy Core inserts.
+
+    All batches run inside a single transaction (atomic, rerun-safe):
+      1. DELETE existing taxi_trips rows (if truncate_first)
+      2. INSERT in batches of `batch_size`
+      3. One commit at the end
+
+    Returns the number of rows inserted.
+    """
+    from sqlalchemy import insert
+
+    if df.empty:
+        logger.warning("No rows to load — skipping trip insert")
+        return 0
+
+    total = len(df)
+
+    # ── Truncate (rerun-safe) ───────────────────────────────────────
+    if truncate_first:
+        session.execute(TaxiTrip.__table__.delete())
+        logger.info("Truncated existing taxi_trips rows (rerun-safe)")
+
+    # ── Insert in batches, single transaction ───────────────────────
+    prepared = _prepare_records(df)
+    start = time.perf_counter()
+    inserted = 0
+
+    try:
+        for i in range(0, len(prepared), batch_size):
+            batch_df = prepared.iloc[i : i + batch_size]
+            records = batch_df.to_dict(orient="records")
+            session.execute(insert(TaxiTrip), records)
+            inserted += len(records)
+
+        session.commit()
+    except Exception as exc:
+        session.rollback()
+        logger.error(f"Insert failed after {inserted:,} rows: {exc}")
+        raise
+
+    elapsed = time.perf_counter() - start
+    logger.info(
+        f"Bulk load complete — {inserted:,} rows in {elapsed:.2f}s "
+        f"({inserted / elapsed:,.0f} rows/sec)"
+    )
+    return inserted
+
+
+if __name__ == "__main__":
+    from src.database.connection import init_db
+
+    engine, SessionFactory = init_db()
+    df = pd.read_parquet("data/processed/clean_trips.parquet")
+    with SessionFactory() as session:
+        load_trips(df, session)

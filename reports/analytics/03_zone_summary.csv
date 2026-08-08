@@ -1,0 +1,101 @@
+zone_type,location_id,borough,zone,trips,avg_fare
+pickup,237,Manhattan,Upper East Side South,155486,13.98
+pickup,236,Manhattan,Upper East Side North,149070,15.02
+pickup,132,Queens,JFK Airport,143965,61.32
+pickup,161,Manhattan,Midtown Center,142426,17.9
+pickup,186,Manhattan,Penn Station/Madison Sq West,107390,17.14
+pickup,142,Manhattan,Lincoln Square East,106858,15.47
+pickup,162,Manhattan,Midtown East,105777,16.92
+pickup,230,Manhattan,Times Sq/Theatre District,103023,20.31
+pickup,79,Manhattan,East Village,99408,17.71
+pickup,239,Manhattan,Upper West Side South,94938,15.93
+pickup,234,Manhattan,Union Sq,93159,16.86
+pickup,170,Manhattan,Murray Hill,90776,17.26
+pickup,68,Manhattan,East Chelsea,88914,19.02
+pickup,141,Manhattan,Lenox Hill West,85035,15.19
+pickup,163,Manhattan,Midtown North,83499,17.16
+pickup,138,Queens,LaGuardia Airport,82175,44.28
+pickup,48,Manhattan,Clinton East,80843,17.64
+pickup,249,Manhattan,West Village,77975,17.5
+pickup,140,Manhattan,Lenox Hill East,75484,17.47
+pickup,263,Manhattan,Yorkville West,72216,15.99
+pickup,238,Manhattan,Upper West Side North,70582,16.55
+pickup,107,Manhattan,Gramercy,70008,16.7
+pickup,164,Manhattan,Midtown South,68359,18.07
+pickup,246,Manhattan,West Chelsea/Hudson Yards,63325,19.46
+pickup,229,Manhattan,Sutton Place/Turtle Bay North,59170,16.23
+pickup,262,Manhattan,Yorkville East,53982,17.4
+pickup,90,Manhattan,Flatiron,53578,16.66
+pickup,114,Manhattan,Greenwich Village South,51731,17.81
+pickup,231,Manhattan,TriBeCa/Civic Center,49001,21.85
+pickup,113,Manhattan,Greenwich Village North,48904,17.02
+pickup,137,Manhattan,Kips Bay,47702,17.74
+pickup,148,Manhattan,Lower East Side,46582,20.78
+pickup,100,Manhattan,Garment District,44963,18.3
+pickup,143,Manhattan,Lincoln Square West,43908,17.38
+pickup,43,Manhattan,Central Park,41918,15.79
+pickup,144,Manhattan,Little Italy/NoLiTa,38983,19.71
+pickup,233,Manhattan,UN/Turtle Bay South,38434,18.53
+pickup,158,Manhattan,Meatpacking/West Village West,32577,20.03
+pickup,75,Manhattan,East Harlem South,30533,20.35
+pickup,151,Manhattan,Manhattan Valley,30459,17.55
+pickup,211,Manhattan,SoHo,27859,19.88
+pickup,50,Manhattan,Clinton West,24709,19.72
+pickup,87,Manhattan,Financial District North,24488,25.49
+pickup,13,Manhattan,Battery Park City,21778,25.81
+pickup,166,Manhattan,Morningside Heights,20771,21.47
+pickup,41,Manhattan,Central Harlem,18235,22.61
+pickup,125,Manhattan,Hudson Sq,17109,20.3
+pickup,4,Manhattan,Alphabet City,16493,20.3
+pickup,74,Manhattan,East Harlem North,16181,23.08
+pickup,261,Manhattan,World Trade Center,15055,26.01
+pickup,42,Manhattan,Central Harlem North,13868,26.36
+pickup,88,Manhattan,Financial District South,12395,27.81
+pickup,232,Manhattan,Two Bridges/Seward Park,12108,23.84
+pickup,24,Manhattan,Bloomingdale,11223,19.36
+pickup,7,Queens,Astoria,9950,26.96
+pickup,244,Manhattan,Washington Heights South,9844,29.12
+pickup,224,Manhattan,Stuy Town/Peter Cooper Village,9684,19.8
+pickup,255,Brooklyn,Williamsburg (North Side),9149,28.54
+pickup,116,Manhattan,Hamilton Heights,8617,26.97
+pickup,45,Manhattan,Chinatown,8566,24.23
+pickup,145,Queens,Long Island City/Hunters Point,8404,27.58
+pickup,226,Queens,Sunnyside,7734,32.02
+pickup,209,Manhattan,Seaport,7409,25.09
+pickup,256,Brooklyn,Williamsburg (South Side),7085,29.13
+pickup,70,Queens,East Elmhurst,7064,42.72
+pickup,61,Brooklyn,Crown Heights North,7037,31.55
+pickup,37,Brooklyn,Bushwick South,7035,31.81
+pickup,112,Brooklyn,Greenpoint,6194,28.19
+pickup,80,Brooklyn,East Williamsburg,5975,29.28
+pickup,97,Brooklyn,Fort Greene,5510,30.43
+pickup,76,Brooklyn,East New York,5476,29.95
+pickup,152,Manhattan,Manhattanville,5038,25.11
+pickup,33,Brooklyn,Brooklyn Heights,5022,32.75
+pickup,129,Queens,Jackson Heights,4883,29.57
+pickup,181,Brooklyn,Park Slope,4752,32.49
+pickup,225,Brooklyn,Stuyvesant Heights,4667,32.75
+pickup,66,Brooklyn,DUMBO/Vinegar Hill,4566,30.91
+pickup,243,Manhattan,Washington Heights North,4453,31.47
+pickup,65,Brooklyn,Downtown Brooklyn/MetroTech,4441,30.91
+pickup,36,Brooklyn,Bushwick North,4363,29.85
+pickup,25,Brooklyn,Boerum Hill,4351,31.13
+pickup,264,Unknown,nan,4302,20.41
+pickup,188,Brooklyn,Prospect-Lefferts Gardens,4252,30.73
+pickup,130,Queens,Jamaica,4198,30.24
+pickup,89,Brooklyn,Flatbush/Ditmas Park,4172,32.93
+pickup,17,Brooklyn,Bedford,4089,30.75
+pickup,146,Queens,Long Island City/Queens Plaza,4061,25.29
+pickup,49,Brooklyn,Clinton Hill,3867,31.31
+pickup,179,Queens,Old Astoria,3855,28.5
+pickup,216,Queens,South Ozone Park,3402,48.44
+pickup,223,Queens,Steinway,3371,32.47
+pickup,39,Brooklyn,Canarsie,3276,31.7
+pickup,260,Queens,Woodside,2987,27.2
+pickup,82,Queens,Elmhurst,2848,26.12
+pickup,35,Brooklyn,Brownsville,2821,29.67
+pickup,168,Bronx,Mott Haven/Port Morris,2807,28.18
+pickup,193,Queens,Queensbridge/Ravenswood,2769,22.13
+pickup,177,Brooklyn,Ocean Hill,2739,32.56
+pickup,72,Brooklyn,East Flatbush/Remsen Village,2682,29.66
+pickup,197,Queens,Richmond Hill,2606,39.64

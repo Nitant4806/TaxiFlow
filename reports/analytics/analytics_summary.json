@@ -1,0 +1,99 @@
+{
+  "total_queries": 7,
+  "total_elapsed_s": 66.627,
+  "ok": 7,
+  "failed": 0,
+  "queries": [
+    {
+      "name": "01_daily_trips",
+      "rows": 33,
+      "elapsed_s": 7.274,
+      "columns": [
+        "pickup_date",
+        "trips",
+        "avg_fare",
+        "avg_distance",
+        "avg_duration_min"
+      ],
+      "status": "ok"
+    },
+    {
+      "name": "02_hourly_demand",
+      "rows": 48,
+      "elapsed_s": 18.896,
+      "columns": [
+        "pickup_hour",
+        "is_weekend",
+        "trips",
+        "avg_fare"
+      ],
+      "status": "ok"
+    },
+    {
+      "name": "03_zone_summary",
+      "rows": 100,
+      "elapsed_s": 17.243,
+      "columns": [
+        "zone_type",
+        "location_id",
+        "borough",
+        "zone",
+        "trips",
+        "avg_fare"
+      ],
+      "status": "ok"
+    },
+    {
+      "name": "04_vendor_comparison",
+      "rows": 2,
+      "elapsed_s": 2.573,
+      "columns": [
+        "vendor_id",
+        "vendor_name",
+        "trips",
+        "market_share_pct",
+        "avg_fare",
+        "avg_distance",
+        "avg_tip_pct"
+      ],
+      "status": "ok"
+    },
+    {
+      "name": "05_payment_mix",
+      "rows": 5,
+      "elapsed_s": 1.627,
+      "columns": [
+        "payment_type_id",
+        "payment_name",
+        "trips",
+        "share_pct",
+        "total_fare"
+      ],
+      "status": "ok"
+    },
+    {
+      "name": "06_tip_behavior",
+      "rows": 120,
+      "elapsed_s": 9.812,
+      "columns": [
+        "pickup_hour",
+        "distance_bucket",
+        "trips",
+        "avg_tip_amount",
+        "avg_tip_pct"
+      ],
+      "status": "ok"
+    },
+    {
+      "name": "07_speed_analysis",
+      "rows": 24,
+      "elapsed_s": 9.164,
+      "columns": [
+        "pickup_hour",
+        "trips",
+        "avg_speed_mph"
+      ],
+      "status": "ok"
+    }
+  ]
+}

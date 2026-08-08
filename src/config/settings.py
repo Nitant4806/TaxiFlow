@@ -2,10 +2,24 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
+    # Project
     PROJECT_NAME: str
+
+    # Data
     RAW_DATA_PATH: str
+    ZONE_LOOKUP_PATH: str
+
+    # Logging
     LOG_LEVEL: str
     LOG_FILE: str
+
+    # Database
+    DB_HOST: str
+    DB_PORT: int
+    DB_NAME: str
+    DB_USER: str
+    DB_PASSWORD: str
+    DB_ECHO: bool = False
 
     model_config = SettingsConfigDict(
         env_file=".env",
