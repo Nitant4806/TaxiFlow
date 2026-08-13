@@ -3,3 +3,6 @@ __pycache__/
 .ipynb_checkpoints/
 *.pyc
 .env
+data/processed/*.parquet
+logs/
+.pytest_cache/
