@@ -47,7 +47,39 @@ def create_tables(engine):
     from src.database import models  # noqa: F401 — registers models
 
     Base.metadata.create_all(engine)
+    _migrate_add_columns(engine)
     logger.info("All tables created (if not already existing)")
+
+
+# Columns that may be missing on an older taxi_trips table
+_MIGRATION_COLUMNS = [
+    ("raw_row_hash", "VARCHAR(32)"),
+    ("trip_duration_min", "NUMERIC(10,2)"),
+    ("pickup_hour", "SMALLINT"),
+    ("pickup_day", "SMALLINT"),
+    ("pickup_date", "DATE"),
+    ("is_weekend", "SMALLINT"),
+    ("speed_mph", "NUMERIC(8,2)"),
+    ("tip_pct", "NUMERIC(6,2)"),
+]
+
+
+def _migrate_add_columns(engine):
+    """Add any missing derived columns to taxi_trips (idempotent)."""
+    from sqlalchemy import text
+
+    with engine.begin() as conn:
+        for col_name, col_type in _MIGRATION_COLUMNS:
+            exists = conn.execute(
+                text(
+                    "SELECT 1 FROM information_schema.columns "
+                    "WHERE table_name = 'taxi_trips' AND column_name = :col"
+                ),
+                {"col": col_name},
+            ).first()
+            if not exists:
+                conn.execute(text(f"ALTER TABLE taxi_trips ADD COLUMN {col_name} {col_type}"))
+                logger.info(f"Migration: added column taxi_trips.{col_name}")
 
 
 engine = None

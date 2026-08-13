@@ -136,6 +136,8 @@ def cap_outliers(df: pd.DataFrame) -> pd.DataFrame:
         "congestion_surcharge": (0.0, 5.0),
         "Airport_fee": (0.0, 5.0),
         "cbd_congestion_fee": (0.0, 5.0),
+        "tip_pct": (0.0, 100.0),
+        "speed_mph": (0.0, 100.0),
     }
 
     for col, (low, high) in cap_rules.items():
@@ -219,7 +221,8 @@ def add_derived_columns(df: pd.DataFrame) -> pd.DataFrame:
     # Speed in mph (distance / duration)
     duration_hours = working["trip_duration_min"] / 60
     working["speed_mph"] = (working["trip_distance"] / duration_hours).round(2)
-    working["speed_mph"] = working["speed_mph"].replace([float("inf"), float("nan")], 0.0)
+    working["speed_mph"] = working["speed_mph"].replace([float("inf")], 0.0)
+    working["speed_mph"] = working["speed_mph"].fillna(0.0)
 
     # Tip percentage
     mask = working["fare_amount"] > 0
@@ -227,8 +230,22 @@ def add_derived_columns(df: pd.DataFrame) -> pd.DataFrame:
     working.loc[mask, "tip_pct"] = (
         (working.loc[mask, "tip_amount"] / working.loc[mask, "fare_amount"]) * 100
     ).round(2)
+    # Cap tip_pct to 0-100% (NUMERIC(6,2) overflow safety)
+    working["tip_pct"] = working["tip_pct"].clip(upper=100.0)
 
-    logger.info("Added derived columns: trip_duration_min, pickup_hour, pickup_day, pickup_date, is_weekend, speed_mph, tip_pct")
+    # Raw row hash (MD5) for change detection — vectorized for speed
+    hash_cols = [
+        "VendorID", "tpep_pickup_datetime", "tpep_dropoff_datetime",
+        "PULocationID", "DOLocationID", "fare_amount", "total_amount",
+    ]
+    existing_hash_cols = [c for c in hash_cols if c in working.columns]
+    if existing_hash_cols:
+        working["raw_row_hash"] = pd.util.hash_pandas_object(
+            working[existing_hash_cols], index=False
+        ).apply(lambda x: format(x, "032x"))
+        logger.info("Computed raw_row_hash for change detection")
+
+    logger.info("Added derived columns: trip_duration_min, pickup_hour, pickup_day, pickup_date, is_weekend, speed_mph, tip_pct, raw_row_hash")
     return working
 
 
@@ -238,23 +255,33 @@ def clean_dataset(df: pd.DataFrame) -> pd.DataFrame:
     Steps:
     1. Cast types
     2. Handle nulls
-    3. Cap outliers
-    4. Remove duplicates
-    5. Standardize strings
-    6. Add derived columns
+    3. Remove duplicates
+    4. Standardize strings
+    5. Add derived columns
+    6. Cap outliers
 
     Returns:
         Cleaned DataFrame ready for database loading
+
+    Raises:
+        ValueError: If input DataFrame is empty.
+        TypeError: If input is not a DataFrame.
     """
+    if not isinstance(df, pd.DataFrame):
+        raise TypeError(f"Expected DataFrame, got {type(df).__name__}")
+
+    if df.empty:
+        raise ValueError("Input DataFrame is empty — nothing to clean")
+
     logger.info(f"Cleaning pipeline started on {len(df):,} rows")
 
     cleaned = df.copy()
     cleaned = cast_types(cleaned)
     cleaned = handle_nulls(cleaned)
-    cleaned = cap_outliers(cleaned)
     cleaned = remove_duplicates(cleaned)
     cleaned = standardize_strings(cleaned)
     cleaned = add_derived_columns(cleaned)
+    cleaned = cap_outliers(cleaned)
 
     logger.info(f"Cleaning pipeline finished — {len(cleaned):,} rows ready")
     return cleaned

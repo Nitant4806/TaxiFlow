@@ -23,6 +23,32 @@ from src.utils.logger import logger
 AUDIT_TABLE = "data_quality_audit"
 
 
+def _column_exists(conn, table: str, column: str) -> bool:
+    """True if `column` exists on `table` in the current database."""
+    sql = (
+        "SELECT 1 FROM information_schema.columns "
+        "WHERE table_name = :t AND column_name = :c "
+        "AND table_schema = current_schema()"
+    )
+    return conn.execute(text(sql), {"t": table, "c": column}).first() is not None
+
+
+def _ensure_raw_row_hash(conn) -> bool:
+    """Add the raw_row_hash column to taxi_trips if missing (Week 4 migration).
+
+    Returns True if the column is now available (existed or just added).
+    """
+    if _column_exists(conn, "taxi_trips", "raw_row_hash"):
+        return True
+    logger.info("Column taxi_trips.raw_row_hash missing — applying migration…")
+    conn.execute(text("ALTER TABLE taxi_trips ADD COLUMN raw_row_hash VARCHAR(32)"))
+    conn.execute(text(
+        "CREATE INDEX IF NOT EXISTS idx_trips_raw_row_hash ON taxi_trips (raw_row_hash)"
+    ))
+    logger.info("raw_row_hash column added (NULL for existing rows).")
+    return True
+
+
 def _log_check(conn, check_name: str, layer: str, table_name: str, rule_type: str,
                expected: str, actual: str, passed: bool, message: str) -> None:
     """Insert a DQ check result into the audit table."""
@@ -231,6 +257,8 @@ def run_all_checks() -> dict:
     with engine.begin() as conn:
         failed = 0
         failed += run_completeness_checks(conn)
+        # Make sure raw_row_hash exists (Week 4 migration) before checking hashes.
+        _ensure_raw_row_hash(conn)
         failed += run_uniqueness_checks(conn)
         failed += run_referential_checks(conn)
 

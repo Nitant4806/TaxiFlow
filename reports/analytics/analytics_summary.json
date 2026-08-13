@@ -1,13 +1,13 @@
 {
   "total_queries": 7,
-  "total_elapsed_s": 66.627,
+  "total_elapsed_s": 32.883,
   "ok": 7,
   "failed": 0,
   "queries": [
     {
       "name": "01_daily_trips",
       "rows": 33,
-      "elapsed_s": 7.274,
+      "elapsed_s": 1.758,
       "columns": [
         "pickup_date",
         "trips",
@@ -20,7 +20,7 @@
     {
       "name": "02_hourly_demand",
       "rows": 48,
-      "elapsed_s": 18.896,
+      "elapsed_s": 3.849,
       "columns": [
         "pickup_hour",
         "is_weekend",
@@ -32,7 +32,7 @@
     {
       "name": "03_zone_summary",
       "rows": 100,
-      "elapsed_s": 17.243,
+      "elapsed_s": 5.979,
       "columns": [
         "zone_type",
         "location_id",
@@ -46,7 +46,7 @@
     {
       "name": "04_vendor_comparison",
       "rows": 2,
-      "elapsed_s": 2.573,
+      "elapsed_s": 1.245,
       "columns": [
         "vendor_id",
         "vendor_name",
@@ -61,7 +61,7 @@
     {
       "name": "05_payment_mix",
       "rows": 5,
-      "elapsed_s": 1.627,
+      "elapsed_s": 0.845,
       "columns": [
         "payment_type_id",
         "payment_name",
@@ -74,7 +74,7 @@
     {
       "name": "06_tip_behavior",
       "rows": 120,
-      "elapsed_s": 9.812,
+      "elapsed_s": 9.263,
       "columns": [
         "pickup_hour",
         "distance_bucket",
@@ -87,7 +87,7 @@
     {
       "name": "07_speed_analysis",
       "rows": 24,
-      "elapsed_s": 9.164,
+      "elapsed_s": 9.926,
       "columns": [
         "pickup_hour",
         "trips",

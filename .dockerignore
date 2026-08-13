@@ -6,8 +6,10 @@ __pycache__/
 .git/
 .gitignore
 .env
+.env.example
 logs/*
 reports/*
+data/raw/*
 data/processed/*.parquet
 
 # IDE

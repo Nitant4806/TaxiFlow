@@ -19,11 +19,11 @@ Then open http://localhost:8080 and enable `taxiflow_pipeline`.
 from __future__ import annotations
 
 import sys
+from datetime import datetime, timedelta
 from pathlib import Path
 
 from airflow.models import DAG
 from airflow.operators.python import PythonOperator
-from airflow.utils.dates import days_ago
 
 # Make the project root importable when the DAG is loaded inside Airflow.
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -131,11 +131,11 @@ with DAG(
     dag_id=DAG_ID,
     default_args=DEFAULT_ARGS,
     description="NYC Yellow Taxi: ingest → validate → clean → load → analytics",
-    schedule_interval="@daily",
-    start_date=days_ago(1),
+    schedule="@daily",
+    start_date=datetime(2026, 1, 1),
     catchup=False,
     tags=["taxiflow", "nyc", "etl"],
-    dagrun_timeout=30 * 60,    # fail the whole DAG run after 30 min
+    dagrun_timeout=timedelta(minutes=30),
 ) as dag:
 
     ingest = PythonOperator(task_id="ingest", python_callable=task_ingest)

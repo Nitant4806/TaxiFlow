@@ -21,5 +21,12 @@ SELECT
              ELSE 0 END
     )::numeric, 2)                            AS avg_tip_pct
 FROM taxi_trips
-GROUP BY pickup_hour, distance_bucket
+GROUP BY EXTRACT(HOUR FROM pickup_datetime),
+    CASE
+        WHEN trip_distance = 0            THEN '0_zero'
+        WHEN trip_distance <= 2            THEN '1_short (<=2mi)'
+        WHEN trip_distance <= 6            THEN '2_medium (2-6mi)'
+        WHEN trip_distance <= 15           THEN '3_long (6-15mi)'
+        ELSE                                    '4_xlong (>15mi)'
+    END
 ORDER BY pickup_hour, distance_bucket;

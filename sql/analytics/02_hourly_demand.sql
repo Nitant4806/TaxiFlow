@@ -11,5 +11,6 @@ SELECT
     COUNT(*)                                AS trips,
     ROUND(AVG(fare_amount)::numeric, 2)     AS avg_fare
 FROM taxi_trips
-GROUP BY pickup_hour, is_weekend
+GROUP BY EXTRACT(HOUR FROM pickup_datetime),
+    CASE WHEN EXTRACT(DOW FROM pickup_datetime) IN (0, 6) THEN 1 ELSE 0 END
 ORDER BY pickup_hour, is_weekend;

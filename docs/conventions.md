@@ -49,7 +49,7 @@ TaxiFlow/
 | Counts         | SMALLINT / INT          |
 | Identifiers    | SMALLINT (FK) / INT     |
 | Time           | TIMESTAMP (no tz)        |
-| Audit row hash | BYTEA                    |
+| Audit row hash | VARCHAR(32)             |
 
 ## Data governance
 - **No destructive writes** from analysts. Only the ETL role writes.

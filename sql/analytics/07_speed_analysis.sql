@@ -17,5 +17,5 @@ SELECT
         )
     )::numeric, 2)                          AS avg_speed_mph
 FROM taxi_trips
-GROUP BY pickup_hour
+GROUP BY EXTRACT(HOUR FROM pickup_datetime)
 ORDER BY pickup_hour;

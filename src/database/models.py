@@ -1,6 +1,7 @@
-from datetime import datetime
+from datetime import date, datetime
 
 from sqlalchemy import (
+    Date,
     DateTime,
     ForeignKey,
     Integer,
@@ -209,7 +210,7 @@ class TaxiTrip(Base):
     trip_duration_min: Mapped[float | None] = mapped_column(Numeric(10, 2), nullable=True)
     pickup_hour: Mapped[int | None] = mapped_column(SmallInteger, nullable=True)
     pickup_day: Mapped[int | None] = mapped_column(SmallInteger, nullable=True)
-    pickup_date: Mapped[str | None] = mapped_column(DateTime, nullable=True)
+    pickup_date: Mapped[date | None] = mapped_column(Date, nullable=True)
     is_weekend: Mapped[int | None] = mapped_column(SmallInteger, nullable=True)
     speed_mph: Mapped[float | None] = mapped_column(Numeric(8, 2), nullable=True)
     tip_pct: Mapped[float | None] = mapped_column(Numeric(6, 2), nullable=True)

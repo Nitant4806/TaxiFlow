@@ -36,6 +36,13 @@ COLUMN_MAP = {
     "Airport_fee": "airport_fee",
     "cbd_congestion_fee": "cbd_congestion_fee",
     "raw_row_hash": "raw_row_hash",
+    "trip_duration_min": "trip_duration_min",
+    "pickup_hour": "pickup_hour",
+    "pickup_day": "pickup_day",
+    "pickup_date": "pickup_date",
+    "is_weekend": "is_weekend",
+    "speed_mph": "speed_mph",
+    "tip_pct": "tip_pct",
 }
 
 # Database column order (must match the taxi_trips table definition)
@@ -60,17 +67,26 @@ DB_COLUMNS = [
     "airport_fee",
     "cbd_congestion_fee",
     "raw_row_hash",
+    "trip_duration_min",
+    "pickup_hour",
+    "pickup_day",
+    "pickup_date",
+    "is_weekend",
+    "speed_mph",
+    "tip_pct",
 ]
 
 FLOAT_FIELDS = {
     "trip_distance", "fare_amount", "extra", "mta_tax", "tip_amount",
     "tolls_amount", "improvement_surcharge", "total_amount",
     "congestion_surcharge", "airport_fee", "cbd_congestion_fee",
+    "trip_duration_min", "speed_mph", "tip_pct",
 }
 
 INT_FIELDS = {
     "vendor_id", "passenger_count", "rate_code_id",
     "pickup_location_id", "dropoff_location_id", "payment_type_id",
+    "pickup_hour", "pickup_day", "is_weekend",
 }
 
 
@@ -96,6 +112,10 @@ def _prepare_records(df: pd.DataFrame) -> pd.DataFrame:
         if col in mapped.columns:
             mapped[col] = pd.to_datetime(mapped[col], errors="coerce")
 
+    # pickup_date should be a date, not datetime
+    if "pickup_date" in mapped.columns:
+        mapped["pickup_date"] = pd.to_datetime(mapped["pickup_date"], errors="coerce").dt.date
+
     # Return DB-columns that are actually present (raw_row_hash is optional)
     present = [c for c in DB_COLUMNS if c in mapped.columns]
     return mapped[present]
@@ -109,6 +129,7 @@ def load_trips(
 ) -> int:
     """Bulk-load cleaned trips into PostgreSQL via SQLAlchemy Core inserts.
 
+    Uses the raw table object (not ORM) for maximum speed.
     All batches run inside a single transaction (atomic, rerun-safe):
       1. DELETE existing taxi_trips rows (if truncate_first)
       2. INSERT in batches of `batch_size`
@@ -116,20 +137,24 @@ def load_trips(
 
     Returns the number of rows inserted.
     """
-    from sqlalchemy import insert
+    from sqlalchemy import insert as sa_insert
 
     if df.empty:
         logger.warning("No rows to load — skipping trip insert")
         return 0
 
     total = len(df)
+    table = TaxiTrip.__table__
+
+    # Use raw connection for speed (bypasses ORM change tracking)
+    conn = session.connection()
 
     # ── Truncate (rerun-safe) ───────────────────────────────────────
     if truncate_first:
-        session.execute(TaxiTrip.__table__.delete())
+        conn.execute(table.delete())
         logger.info("Truncated existing taxi_trips rows (rerun-safe)")
 
-    # ── Insert in batches, single transaction ───────────────────────
+    # ── Insert in batches ───────────────────────────────────────────
     prepared = _prepare_records(df)
     start = time.perf_counter()
     inserted = 0
@@ -138,8 +163,10 @@ def load_trips(
         for i in range(0, len(prepared), batch_size):
             batch_df = prepared.iloc[i : i + batch_size]
             records = batch_df.to_dict(orient="records")
-            session.execute(insert(TaxiTrip), records)
+            conn.execute(sa_insert(table), records)
             inserted += len(records)
+            if inserted % 100_000 == 0:
+                logger.info(f"  ... inserted {inserted:,} / {total:,}")
 
         session.commit()
     except Exception as exc:

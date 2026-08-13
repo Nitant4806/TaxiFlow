@@ -45,4 +45,4 @@ without metadata. Retained (don't drop 29%); missing values are imputed:
 | `is_weekend`        | int     | 1 if Sat/Sun else 0                                       |
 | `speed_mph`         | float   | trip_distance / duration_hours; 0 if duration = 0         |
 | `tip_pct`           | float   | tip_amount / fare_amount * 100 when fare_amount > 0      |
-| `raw_row_hash`      | bytea   | MD5 over the row's source columns (staging only)          |
+| `raw_row_hash`      | varchar(32) | MD5 over the row's source columns (staging only)          |
