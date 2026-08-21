@@ -1,0 +1,57 @@
+_source_columns:
+- trip_id
+- driver_id
+- rider_id
+- city
+- pickup_lat
+- pickup_lng
+- drop_lat
+- drop_lng
+- distance_km
+- fare_amount
+- status
+- payment_method
+- pickup_time
+- drop_time
+_source_rows: 50000
+columns:
+  distance: distance_km
+  dropoff_datetime: drop_time
+  fare: fare_amount
+  location_id: null
+  passenger_count: null
+  payment_type: payment_method
+  pickup_datetime: pickup_time
+date_columns:
+- pickup_time
+- drop_time
+drop_columns:
+- trip_id
+- driver_id
+- rider_id
+- pickup_lat
+- pickup_lng
+- drop_lat
+- drop_lng
+float_columns:
+- distance_km
+- fare_amount
+int_columns: []
+null_strategies:
+  city: Unknown
+  distance_km: 0
+  fare_amount: 0
+  payment_method: Unknown
+  status: Unknown
+source_name: Ride-Sharing Trip Dataset
+validations:
+- column: fare_amount
+  max: 500
+  min: 0
+  reject_reason: Fare amount is out of reasonable range
+  rule: range
+- column: distance_km
+  max: 200
+  min: 0
+  reject_reason: Distance is out of reasonable range
+  rule: range

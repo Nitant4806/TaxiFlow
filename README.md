@@ -1,155 +1,311 @@
 # TaxiFlow
 
-A production-style NYC Yellow Taxi data engineering pipeline — from raw parquet
-ingestion through validation, cleaning, PostgreSQL persistence, SQL analytics,
-containerization, orchestration, and a reporting layer.
+**Dual-mode data engineering platform** — processes NYC Yellow Taxi trips (3.7M+ records) with a fixed pipeline, **and** any arbitrary CSV/Parquet dataset via an **AI-powered auto-detection pipeline** (Google Gemini API).
 
-Dataset: `yellow_tripdata_2026-01.parquet` (3,724,889 raw records).
-
-Seven-week internship narrative mapping → see `docs/handover.md`.
+End-to-end: ingestion → validation → cleaning → staging (CDC-ready) → star-schema warehouse → automated data quality → SQL analytics → universal dashboard.
 
 ---
 
-## 7-Week Internship Map (Ultron Technologies)
-
-| Week | Focus                          | Deliverables in this repo                                                |
-|------|--------------------------------|---------------------------------------------------------------------------|
-| 1    | Infra & tools onboarding        | pydantic-settings, logger, `docs/conventions.md`, `docs/schemas.md`, `docs/data_dictionary.md` |
-| 2    | Data ingestion & staging         | `src/ingestion/staging_loader.py`, `sql/ddl/01_staging.sql`, `stg_yellow_trips` + `load_runs` |
-| 3    | Database design & dimensional modeling | `sql/ddl/04_star_schema.sql`, `docs/schemas.md` (star schema, surrogate keys) |
-| 4    | ETL transformation & business rules | `src/etl/transform.py`, `sql/etl/transform_facts.sql` (staging→fact, FK resolution, hash SCD) |
-| 5    | Data quality & validation         | `src/dq/checks.py`, `sql/ddl/02_quality_audit.sql`, `data_quality_audit` table |
-| 6    | Performance optimization & indexing | `sql/perf/benchmark_indexes.sql`, `scripts/benchmark_indexes.py`, `docs/performance.md` |
-| 7    | Analytics, visualization & docs   | `sql/views/analytics_views.sql`, `src/analytics/runner.py`, `dashboard/app.py`, `docs/handover.md` |
-
----
-
-## Phase Overview (engineering view)
-
-| # | Phase | Status | Description |
-|---|-------|--------|-------------|
-| 1 | Project setup & config | ✅ Done | pydantic-settings, logging, requirements, .env |
-| 2 | Ingestion | ✅ Done | Read parquet, schema check (src/ingestion/reader.py) |
-| 3 | Validation | ✅ Done | 13 rules; produces valid + rejected + reasons (src/validation/validator.py) |
-| 4 | Cleaning | ✅ Done | Type cast, fill nulls, cap outliers, dedupe, derived cols (src/cleaning/cleaner.py) |
-| 5 | Quality reporting | ✅ Done | JSON + console report (src/reporting/) |
-| 6 | PostgreSQL persistence | ✅ Done | ORM models, schema.sql, seed lookups, bulk load (src/database/) |
-| 7 | SQL analytics | ✅ Done | sql/analytics/*.sql + src/analytics/runner.py + CSV/JSON exports |
-| 8 | Docker containerization | ✅ Done | Dockerfile + docker-compose.yml (db + pipeline + analytics) |
-| 9 | Orchestration | ✅ Done | airflow/dags/taxiflow_dag.py (ingest→validate→clean→load→analytics) |
-| 10 | Reporting/dashboard | ✅ Done | Streamlit app (dashboard/app.py) — offline CSVs + live SQL |
-
----
-
-## Pipeline (Phases 1–6) — current flow
+## Architecture
 
 ```
-raw parquet
-   │  read_parquet (ingestion)
-   ▼
-validate_columns + validate_dataframe  (13 rules) → valid_df, rejected_df
-   │
-   ▼
-clean_dataset (cast → fill nulls → cap → dedupe → standardize → derived)
-   │
-   ├──▶ data/processed/clean_trips.parquet
-   ▼
-load_to_database
-   ├── create_tables (ORM / schema.sql)
-   ├── seed_all (vendors, payment_types, rate_codes, 265 locations)
-   └── load_trips  (SQLAlchemy Core bulk insert, single transaction)
-   ▼
-quality_report (console + reports/quality_report.json)
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                           TAXIFLOW PIPELINE                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+INPUT: data/raw/*.csv | *.parquet
+         │
+         ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  DETECT DATASET TYPE                                                        │
+│  ├─► Has VendorID + tpep_pickup_datetime + tpep_dropoff_datetime           │
+│  │     └─► FIXED NYC TAXI PIPELINE (33 required columns, 13 rules)         │
+│  └─► Otherwise                                                              │
+│        └─► AI PIPELINE (Gemini API analyzes sample → generates YAML config) │
+└─────────────────────────────────────────────────────────────────────────────┘
+         │
+         ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  FIXED PIPELINE                          │  AI PIPELINE                      │
+│  ├─ Read parquet/CSV                     │  ├─ Read dataset                  │
+│  ├─ validate_columns (33 cols)           │  ├─ Gemini: schema + stats → JSON │
+│  ├─ validate_dataframe (13 rules)        │  ├─ apply_config: drop, parse,    │
+│  │   → valid_df + rejected_df + reasons  │  │   cast, fill nulls, warn        │
+│  ├─ clean_dataset (6 steps)              │  ├─ Save cleaned parquet          │
+│  ├─ Save data/processed/clean_trips.pq   │  ├─ Load to PG (dynamic table)    │
+│  ├─ Load to PG (star schema)             │  ├─ Generic analytics (stats)     │
+│  └─ Quality report (JSON)                │  └─ Save analytics JSON           │
+└─────────────────────────────────────────────────────────────────────────────┘
+         │
+         ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  LAYERED WAREHOUSE (scripts/run_full_warehouse.py)                          │
+│  ├─ STAGING: raw → stg_yellow_trips (verbatim + raw_row_hash MD5)           │
+│  ├─ TRANSFORM: staging → taxi_trips (NEW hashes only, CDC via hash)         │
+│  ├─ DATA QUALITY: completeness/uniqueness/RI → data_quality_audit           │
+│  └─ ANALYTICS: 7 SQL queries → reports/analytics/*.csv + summary.json       │
+└─────────────────────────────────────────────────────────────────────────────┘
+         │
+         ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  DASHBOARD (Streamlit)                                                      │
+│  ├─ NYC Taxi Analytics (pre-computed CSVs + live SQL)                       │
+│  └─ Universal Mode: auto-discovers ANY table, generic charts, live SQL      │
+└─────────────────────────────────────────────────────────────────────────────┘
 ```
 
-Run:
+---
+
+## Quick Start
+
+### Prerequisites
+- Python 3.11+
+- PostgreSQL 16 (or Docker)
+- Google API key for AI pipeline (optional): https://aistudio.google.com/apikey
+
+### Local (Python)
 ```bash
+# 1. Clone & install
+git clone <repo> && cd TaxiFlow
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+
+# 2. Configure
+cp .env.example .env
+# Edit .env with your DB credentials + GOOGLE_API_KEY (optional)
+
+# 3. Run pipeline (auto-detects dataset in data/raw/)
 python main.py
-```
 
-### Database
-- 5 tables: `vendors`, `payment_types`, `rate_codes`, `locations`, `taxi_trips`
-- Connection via SQLAlchemy (`postgresql+psycopg://`) — settings in `.env`
-- Load: bulk INSERT in one transaction (rerun-safe via `DELETE` first)
+# 4. Run full warehouse (staging → transform → DQ → analytics)
+python scripts/run_full_warehouse.py
 
----
-
-## Phase 7 — SQL Analytics
-
-Versioned queries in `sql/analytics/`, executed by `src/analytics/runner.py`:
-
-| File | KPI |
-|------|-----|
-| `01_daily_trips.sql` | trips & avg fare/distance/duration per day |
-| `02_hourly_demand.sql` | pickups by hour, weekday vs weekend |
-| `03_zone_summary.sql` | top pickup & dropoff zones |
-| `04_vendor_comparison.sql` | market share, avg fare, tip % by vendor |
-| `05_payment_mix.sql` | payment type distribution |
-| `06_tip_behavior.sql` | avg tip % by hour & distance bucket |
-| `07_speed_analysis.sql` | avg speed (mph) by hour |
-
-Run:
-```bash
-python -m src.analytics.runner          # run all
-python -m src.analytics.runner 04       # run only 04_vendor_comparison
-```
-
-Results → `reports/analytics/<name>.csv` + `analytics_summary.json`.
-
-## Phase 8 — Docker
-
-`docker-compose.yml` defines three services:
-
-- `db` — Postgres 16 (healthcheck + persistent volume)
-- `pipeline` — runs the full ETL against the container DB
-- `analytics` — runs Phase 7 against the container DB
-
-```bash
-docker compose up -d db                        # start postgres
-docker compose run --rm pipeline               # ingest→validate→clean→load
-docker compose run --rm analytics              # populate reports/analytics/
-```
-
-`.dockerignore` keeps `.venv/`, logs, local `.env`, and processed parquet out
-of the image.
-
-## Phase 9 — Orchestration (Airflow)
-
-`airflow/dags/taxiflow_dag.py` — DAG `taxiflow_pipeline`, `@daily`, with
-retries (2, exp backoff), 20-min SLA, and 30-min DAG-run timeout.
-
-Task graph: `ingest → validate → clean → load → analytics`
-
-Rowcounts flow between tasks via XCom so they're visible in the Airflow UI.
-
-Run locally:
-```bash
-docker run -d --name airflow -p 8080:8080 \
-    -v $(pwd)/airflow:/opt/airflow/dags apache/airflow standalone
-```
-Open http://localhost:8080 and enable `taxiflow_pipeline`.
-
-## Phase 10 — Reporting dashboard (Streamlit)
-
-`dashboard/app.py` — visualizes Phase 7 results two ways:
-
-- **Offline** — reads the CSVs from `reports/analytics/` (works after a run)
-- **Live** — executes any `sql/analytics/*.sql` against PostgreSQL
-
-```bash
+# 5. Launch dashboard
 pip install streamlit plotly
 streamlit run dashboard/app.py
 ```
 
-Charts: daily trips/fare, hourly demand (weekday vs weekend), top zones,
-vendor market share, payment mix, tip % by hour/distance, avg speed by hour.
+### Docker (Recommended)
+```bash
+# Start PostgreSQL
+docker compose up -d db
+
+# Run full pipeline (ingest → validate → clean → load)
+docker compose run --rm pipeline
+
+# Run analytics layer
+docker compose run --rm analytics
+
+# Dashboard (connects to container DB)
+streamlit run dashboard/app.py
+```
 
 ---
 
-## Tech stack
-- Python 3.11, pandas, pyarrow
-- pydantic / pydantic-settings (config)
-- SQLAlchemy 2.0 + psycopg3 (PostgreSQL)
-- pytest (tests)
-- Docker / docker-compose (Phase 8)
-- Apache Airflow (Phase 9)
+## Pipeline Modes
+
+### Fixed NYC Taxi Pipeline
+- **Input**: `yellow_tripdata_2026-01.parquet` (or any NYC Yellow Taxi parquet)
+- **Validation**: 33 required columns, 13 rules (nulls, ranges, business logic)
+- **Cleaning**: 6-step pipeline → `data/processed/clean_trips.parquet`
+- **Warehouse**: Star schema (`taxi_trips` fact + 4 dimensions)
+- **Output**: Quality report, loaded DB, analytics CSVs
+
+### AI Auto-Detection Pipeline
+- **Input**: Any CSV/Parquet file
+- **AI Analysis**: Gemini REST API analyzes 10-row sample + column stats
+- **Generated Config**: Column mappings, validations, null strategies, type casts
+- **Applied Cleaning**: Dynamic drop/parse/cast/fill based on config
+- **Warehouse**: Dynamic table `dataset_{name}` with inferred types
+- **Analytics**: Generic numeric stats + top categorical values
+
+---
+
+## Warehouse Schema (Fixed Pipeline)
+
+| Table | Type | Description |
+|-------|------|-------------|
+| `taxi_trips` | Fact | 3.7M+ trips, grain = one trip, surrogate `trip_id` |
+| `vendors` | Dim | 2 vendors (Creative Mobile, VeriFone) |
+| `payment_types` | Dim | 7 payment types (Credit, Cash, No Charge, etc.) |
+| `rate_codes` | Dim | 7 rate codes (Standard, JFK, Newark, etc.) |
+| `locations` | Dim | 265 NYC taxi zones (borough, zone, service_zone) |
+
+**Change Detection**: `raw_row_hash` (MD5) on staging + fact enables idempotent incremental loads.
+
+**Indexes**: 8 B-tree indexes on fact table (pickup_datetime, locations, vendor, payment, rate, date, hash).
+
+---
+
+## Data Quality Framework
+
+Automated checks logged to `data_quality_audit` table:
+
+| Check Type | Rules | Target |
+|------------|-------|--------|
+| **Completeness** | 8 critical columns NOT NULL | `taxi_trips` |
+| **Uniqueness** | PK `trip_id` unique, `raw_row_hash` unique | `taxi_trips` |
+| **Referential Integrity** | 5 FKs → dimension PKs | `taxi_trips` → dims |
+
+Run: `python -m src.dq.checks`
+
+---
+
+## Analytics (7 Queries)
+
+| Query | KPI |
+|-------|-----|
+| `01_daily_trips` | Trips, avg fare/distance/duration per day |
+| `02_hourly_demand` | Pickups by hour, weekday vs weekend |
+| `03_zone_summary` | Top pickup/dropoff zones by volume |
+| `04_vendor_comparison` | Market share, avg fare, tip % by vendor |
+| `05_payment_mix` | Payment type distribution |
+| `06_tip_behavior` | Avg tip % by hour & distance bucket |
+| `07_speed_analysis` | Avg speed (mph) by hour |
+
+Run: `python -m src.analytics.runner` → `reports/analytics/*.csv` + `analytics_summary.json`
+
+---
+
+## Dashboard
+
+**Two modes in one app**:
+
+1. **NYC Taxi Analytics** — Pre-computed CSVs + live SQL for the 7 queries above
+2. **Universal Mode** — Auto-discovers ANY PostgreSQL table:
+   - Schema explorer (columns, types, row counts)
+   - Numeric distributions (histograms, min/avg/max)
+   - Categorical distributions (top-N bar charts)
+   - Correlation heatmap (numeric columns)
+   - Live SQL editor with results + CSV download
+
+```bash
+streamlit run dashboard/app.py
+```
+
+---
+
+## Project Structure
+
+```
+TaxiFlow/
+├── main.py                      # Entry point: auto-detects dataset, routes pipeline
+├── scripts/
+│   ├── run_full_warehouse.py    # Orchestrator: staging → transform → DQ → analytics
+│   ├── clean_uber.py            # Uber dataset cleanup helper
+│   └── benchmark_indexes.py     # Index performance benchmarking
+├── src/
+│   ├── config/settings.py       # Pydantic settings (.env)
+│   ├── ingestion/
+│   │   ├── reader.py            # Parquet/CSV reader
+│   │   └── staging_loader.py    # Raw → stg_yellow_trips (CDC hash)
+│   ├── validation/validator.py  # 13 rules, rejection tracking
+│   ├── cleaning/cleaner.py      # 6-step cleaning + derived cols
+│   ├── etl/transform.py         # Staging → fact (CDC via hash)
+│   ├── dq/checks.py             # Completeness/Uniqueness/RI → audit table
+│   ├── analytics/runner.py      # Executes sql/analytics/*.sql
+│   ├── ai/schema_detector.py    # Gemini API → YAML config
+│   ├── database/                # SQLAlchemy models, loader, connection
+│   └── reporting/               # Quality report + writer
+├── sql/
+│   ├── ddl/                     # Staging, star schema, quality audit
+│   ├── etl/transform_facts.sql  # Staging → fact (SQL version)
+│   ├── analytics/               # 7 analytical queries
+│   ├── perf/benchmark_indexes.sql
+│   └── views/analytics_views.sql
+├── dashboard/app.py             # Universal Streamlit dashboard
+├── tests/                       # pytest: reader, validator, cleaner, loader
+├── data/raw/                    # Input datasets (gitignored)
+├── data/processed/              # Cleaned parquet outputs
+├── reports/                     # Quality report + analytics CSVs/JSON
+├── logs/                        # Pipeline logs
+├── docs/                        # Schemas, performance, handover, conventions
+├── docker-compose.yml           # db + pipeline + analytics services
+├── Dockerfile
+├── requirements.txt
+└── pyproject.toml               # Ruff, mypy, pytest config
+```
+
+---
+
+## Key Features
+
+| Feature | Implementation |
+|---------|----------------|
+| **Change Data Capture** | MD5 `raw_row_hash` on every row; staging → fact skips existing hashes |
+| **Audit Trail** | `load_runs` table tracks every ETL run (rows seen/inserted/skipped, duration, status) |
+| **Rejection Tracking** | Every failed validation row gets `_rejection_reason` column |
+| **AI Schema Detection** | Gemini REST API with retry/backoff; generates YAML config |
+| **Generic Loader** | `load_any()` dynamically creates tables from DataFrame with inferred types |
+| **Performance Benchmarking** | `scripts/benchmark_indexes.py` runs EXPLAIN ANALYZE before/after indexes |
+| **Code Quality** | Ruff (lint), mypy (types), pytest (tests), pre-commit ready |
+
+---
+
+## Sample Outputs
+
+**Quality Report** (`reports/quality_report.json`):
+```json
+{
+  "total_records": 3724889,
+  "clean_records": 3634121,
+  "rejected_records": 90768,
+  "success_rate": 97.59,
+  "rejection_reasons": {
+    "invalid_total_amount": 45231,
+    "pickup_not_before_dropoff": 18902,
+    "invalid_trip_distance": 12450,
+    ...
+  }
+}
+```
+
+**Analytics Summary** (`reports/analytics/analytics_summary.json`):
+```json
+{
+  "total_queries": 7,
+  "total_elapsed_s": 2.34,
+  "ok": 7,
+  "failed": 0,
+  "queries": [
+    {"name": "01_daily_trips", "rows": 31, "elapsed_s": 0.12, "status": "ok"},
+    {"name": "02_hourly_demand", "rows": 168, "elapsed_s": 0.08, "status": "ok"},
+    ...
+  ]
+}
+```
+
+---
+
+## Tech Stack
+
+| Layer | Tools |
+|-------|-------|
+| **Language** | Python 3.11 |
+| **Data** | pandas 2.2, pyarrow, numpy |
+| **Config** | pydantic, pydantic-settings |
+| **Database** | PostgreSQL 16, SQLAlchemy 2.0, psycopg3 |
+| **AI** | Google Gemini REST API (requests) |
+| **Testing** | pytest 9.1 |
+| **Lint/Types** | Ruff, mypy |
+| **Container** | Docker, docker-compose |
+| **Dashboard** | Streamlit, Plotly (optional) |
+| **Serialization** | PyYAML (AI config) |
+
+---
+
+## Extending
+
+| To Add | Do This |
+|--------|---------|
+| New analytics query | Drop `.sql` in `sql/analytics/` → auto-picked by runner |
+| New dataset | Place in `data/raw/` → AI pipeline handles it automatically |
+| New validation rule | Add to `src/validation/validator.py` |
+| New derived column | Add to `src/cleaning/cleaner.py::add_derived_columns()` |
+| New DQ check | Add function in `src/dq/checks.py` → call in `run_all_checks()` |
+
+---
+
+## License
+
+MIT — use freely for learning, portfolios, or production.

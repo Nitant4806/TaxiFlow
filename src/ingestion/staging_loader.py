@@ -31,7 +31,7 @@ BATCH = 50_000
 
 def _row_hashes(df: pd.DataFrame) -> list[str]:
     """Return MD5 hex for each row over its source column values."""
-    raw = df.astype(str).fillna("")
+    raw = df.fillna("").astype(str)
     return [hashlib.md5("|".join(row).encode("utf-8")).hexdigest()
             for row in raw.itertuples(index=False, name=None)]
 

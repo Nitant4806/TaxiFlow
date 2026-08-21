@@ -34,7 +34,7 @@ DEFAULT_ARGS = {
     "owner": "taxiflow",
     "depends_on_past": False,
     "retries": 2,
-    "retry_delay": 60,           # 1 min between retries
+    "retry_delay": timedelta(minutes=1),           # 1 min between retries
     "retry_exponential_backoff": True,
     "max_retry_delay": 600,
     "sla": 20 * 60,              # 20 min SLA

@@ -1,0 +1,34 @@
+{
+  "table": "dataset_uber_trips_dataset_50k",
+  "rows": 50000,
+  "columns": 7,
+  "db_rows": 50000,
+  "distance_km_stats": {
+    "min": null,
+    "max": 19.41,
+    "avg": 7.01
+  },
+  "fare_amount_stats": {
+    "min": 1.08,
+    "max": 50.67,
+    "avg": 15.98
+  },
+  "city_top_values": {
+    "Boston": 8454,
+    "San Francisco": 8401,
+    "Chicago": 8345,
+    "Los Angeles": 8315,
+    "New York": 8247
+  },
+  "status_top_values": {
+    "Completed": 42540,
+    "Cancelled": 4984,
+    "No-Show": 2476
+  },
+  "payment_method_top_values": {
+    "UPI": 12549,
+    "Card": 12533,
+    "Wallet": 12505,
+    "Cash": 12413
+  }
+}

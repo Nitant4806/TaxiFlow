@@ -262,9 +262,10 @@ def run_all_checks() -> dict:
         failed += run_uniqueness_checks(conn)
         failed += run_referential_checks(conn)
 
-        # Retrieve summary of this run
-        total_checks = len(conn.execute(text("SELECT * FROM data_quality_audit "
-                                             "WHERE checked_at >= now() - interval '1 minute'")).fetchall())
+    # Retrieve summary of this run (after transaction commits so all rows are visible)
+    with engine.begin() as conn:
+        total_checks = conn.execute(text("SELECT COUNT(*) FROM data_quality_audit "
+                                         "WHERE checked_at >= now() - interval '1 minute'")).scalar_one()
 
     elapsed = time.perf_counter() - start_time
     logger.info(

@@ -70,7 +70,15 @@ CREATE TABLE taxi_trips (
     total_amount           NUMERIC(10,2) NOT NULL,
     congestion_surcharge   NUMERIC(10,2),
     airport_fee            NUMERIC(10,2),
-    cbd_congestion_fee     NUMERIC(10,2) NOT NULL
+    cbd_congestion_fee     NUMERIC(10,2) NOT NULL,
+    raw_row_hash           VARCHAR(32),
+    trip_duration_min      NUMERIC(10,2),
+    pickup_hour            SMALLINT,
+    pickup_day             SMALLINT,
+    pickup_date            DATE,
+    is_weekend             SMALLINT,
+    speed_mph              NUMERIC(8,2),
+    tip_pct                NUMERIC(6,2)
 );
 
 -- -------------------------------------------------------------
@@ -82,4 +90,5 @@ CREATE INDEX idx_trips_dropoff_location ON taxi_trips (dropoff_location_id);
 CREATE INDEX idx_trips_vendor ON taxi_trips (vendor_id);
 CREATE INDEX idx_trips_payment_type ON taxi_trips (payment_type_id);
 CREATE INDEX idx_trips_rate_code ON taxi_trips (rate_code_id);
-CREATE INDEX idx_trips_pickup_date ON taxi_trips (pickup_datetime::date);
+CREATE INDEX idx_trips_pickup_date ON taxi_trips (pickup_date);
+CREATE INDEX idx_trips_raw_row_hash ON taxi_trips (raw_row_hash);
