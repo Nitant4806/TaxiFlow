@@ -98,7 +98,7 @@ def render_generic_dashboard(table_name: str) -> None:
 
     # Column info table
     st.subheader("Schema")
-    st.dataframe(pd.DataFrame(info["columns"]), use_container_width=True)
+    st.dataframe(pd.DataFrame(info["columns"]), width='stretch')
 
     # Numeric distributions
     if numeric_cols:
@@ -112,7 +112,7 @@ def render_generic_dashboard(table_name: str) -> None:
                     c1.metric("Min", f"{df[col].min():.2f}")
                     c2.metric("Avg", f"{df[col].mean():.2f}")
                     c3.metric("Max", f"{df[col].max():.2f}")
-                    st.bar_chart(df[col].dropna(), bins=30)
+                    st.bar_chart(df[col].dropna())
 
     # Text column distributions
     if text_cols:
@@ -128,11 +128,11 @@ def render_generic_dashboard(table_name: str) -> None:
     if len(numeric_cols) >= 2:
         st.subheader("Correlation Matrix")
         corr_df = df[numeric_cols].corr()
-        st.dataframe(corr_df.style.background_gradient(cmap="RdYlGn"), use_container_width=True)
+        st.dataframe(corr_df.style.background_gradient(cmap="RdYlGn"), width='stretch')
 
     # Raw data sample
     st.subheader("Raw Data (first 100 rows)")
-    st.dataframe(df.head(100), use_container_width=True)
+    st.dataframe(df.head(100), width='stretch')
 
     # Download
     csv = df.to_csv(index=False)
@@ -171,7 +171,7 @@ def render_nyc_taxi_dashboard() -> None:
     for name, label in available:
         df = pd.read_csv(ANALYTICS_DIR / f"{name}.csv")
         st.subheader(label)
-        st.dataframe(df, use_container_width=True)
+        st.dataframe(df, width='stretch')
         # Auto-chart first numeric column
         numeric = df.select_dtypes(include=["number"]).columns
         if len(numeric) > 0:
@@ -195,7 +195,7 @@ def render_live_query() -> None:
             with engine.connect() as conn:
                 df = pd.read_sql_query(text(sql), conn)
             st.success(f"{len(df):,} rows")
-            st.dataframe(df, use_container_width=True)
+            st.dataframe(df, width='stretch')
         except Exception as e:
             st.error(f"Error: {e}")
 

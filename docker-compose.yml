@@ -60,7 +60,10 @@ services:
       PROJECT_NAME: TaxiFlow
       LOG_LEVEL: INFO
       LOG_FILE: logs/taxiflow.log
+      RAW_DATA_PATH: /data/raw/yellow_tripdata_2026-01.parquet
+      ZONE_LOOKUP_PATH: /data/raw/taxi_zone_lookup.csv
     volumes:
+      - ./data:/data
       - ./reports:/app/reports
       - ./sql:/app/sql
     command: ["python", "-m", "src.analytics.runner"]
